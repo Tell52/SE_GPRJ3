@@ -130,7 +130,7 @@ Shared behaviour:
 | 401 | `UNAUTHENTICATED`, `INVALID_CREDENTIALS` |
 | 403 | `FORBIDDEN` (role not allowed), `CSRF_INVALID` |
 | 404 | `NOT_FOUND` (missing, or not visible to this user; DEC-10) |
-| 409 | `ALREADY_REGISTERED`, `EVENT_FULL`, `REGISTRATION_CLOSED`, `INVALID_STATE` |
+| 409 | `ALREADY_REGISTERED`, `EVENT_FULL`, `REGISTRATION_CLOSED`, `INVALID_STATE`, `ALREADY_CHECKED_IN`, `CHECK_IN_CLOSED` |
 | 500 | `INTERNAL_ERROR` (generic message; only the error code is logged on the server) |
 | 503 | `SERVICE_BUSY` (registration could not get a database transaction in time; nothing stored, try again) |
 
@@ -151,6 +151,9 @@ Sprint 1 endpoints (details in [api-spec.md](sprints/sprint-1/api-spec.md)):
 | `POST /api/registrations/:id/check-in` | owning Organizer | F-09 |
 | `GET /api/registrations/:id` | holding Participant | F-03 |
 | `GET /api/events/:id/registrations` | owning Organizer | F-04 |
+| `GET /api/events/:id/attendance` | owning Organizer | F-10 |
+| `GET /api/attendance/summary` | Organizer (own events) | F-10 |
+| `GET /api/attendance/summary.csv` | Organizer (own events) | F-10 |
 
 ## 5. Role and permission matrix
 
@@ -168,6 +171,8 @@ Sprint 1 endpoints (details in [api-spec.md](sprints/sprint-1/api-spec.md)):
 | View a registration | 401 | own only, else 404 | 403 | 403 |
 | View event roster | 401 | 403 | yes (includes `checkedInAt`) | 404 |
 | Check in a registration (F-09) | 401 | 403 | yes, ACTIVE on PUBLISHED, once, [start − 1 h, end) (else 409) | 404 |
+| Event attendance report (F-10) | 401 | 403 | yes | 404 |
+| Attendance summary and CSV (F-10) | 401 | 403 | own events only | own events only |
 
 Sprint 2 and 3 operations (cancel registration, edit or cancel event, check in, reports) follow the same pattern: Participants act only on their own registrations; only the owning Organizer acts on an event.
 
@@ -182,6 +187,12 @@ Serialize every booking, receipt cancellation, capacity/deadline edit and event 
 ### Sprint 3 design: F-09 check-in
 
 Nullable `Registration.checkedInAt` (timestamptz, millisecond precision); existing rows read null. Check-in takes the same event row lock as the other event mutations, re-reads the registration and writes `checkedInAt` from the server clock. Rules and codes are in the [Sprint 3 contract](sprints/sprint-3/contracts.md). F-10 will derive attendance from status and `checkedInAt` with no summary table.
+
+### Sprint 3 design: F-10 attendance and SYS-PERF
+
+F-10 adds a read only `attendance` service used by all three endpoints, so the report, the summary and the CSV cannot disagree. It reads server time once per request and counts registrations per event with one grouped query (status, `checkedInAt` null or not), using the existing `Registration(eventId, status)` index; no new table or column. A new `/api/attendance` router holds the summary and CSV; the per event report sits under the events router. The CSV writer is a small pure function (quoting, formula guard, CRLF, BOM) with its own unit tests. Client: an Attendance panel on the organizer event page and a summary table with a CSV link on My events.
+
+SYS-PERF adds two server scripts, a perf seed restricted to the `event_planner_perf` database and a load script that writes `docs/evidence/sprint-3/perf-<short sha>.json`. They are tools only and are not part of the deployed application. Dataset, method and thresholds are in the [Sprint 3 contract](sprints/sprint-3/contracts.md#sys-perf-nfr-07-performance).
 
 Enforcement: `requireSession` (401), `requireRole` (403), `requireCsrf` on POST, PUT, PATCH and DELETE except login (403 `CSRF_INVALID`), ownership checks in services (404). Hidden UI controls are never relied on.
 
@@ -227,3 +238,4 @@ Planned GCP deployment (Lab 5):
 | 1.1 | 2026-11-05 | Record approved local PostgreSQL Compose scope, separate test database and stable internal seed identity for #2. |
 | 1.2 | 2026-11-06 | #5: added 503 `SERVICE_BUSY` for an overloaded registration transaction; server log records the error code. | Pending Tell52 review |
 | 1.3 | 2026-11-28 | Sprint 3 F-09: `checkedInAt`, check-in endpoint and permission row. |
+| 1.4 | 2026-12-10 | #72: F-10 endpoints, permission rows and design; SYS-PERF scripts; check-in 409 codes listed. |
