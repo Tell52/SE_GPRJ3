@@ -1,0 +1,19 @@
+> @event-planner/client@0.1.0 test
+> vitest run
+
+
+ RUN  v4.1.12 C:/Users/chuti/Documents/SE_GPRJ3/client
+
+ ✓ tests/CheckIn.test.tsx (2 tests) 316ms
+ ✓ tests/Roster.test.tsx (11 tests) 519ms
+   ✓ T-16: My events links to the owner roster with ordered stored fields and count 314ms
+ ✓ tests/App.test.tsx (10 tests) 709ms
+ ✓ tests/Attendance.test.tsx (10 tests) 722ms
+ ✓ tests/Registrations.test.tsx (16 tests) 775ms
+ ✓ tests/Events.test.tsx (21 tests) 1216ms
+     ✓ create saves Bangkok time as UTC, navigates to draft and confirms publication 376ms
+
+ Test Files  6 passed (6)
+      Tests  70 passed (70)
+   Start at  21:21:04
+   Duration  3.38s (transform 1.50s, setup 3.04s, import 2.83s, tests 4.26s, environment 4.90s)

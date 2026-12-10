@@ -1,0 +1,76 @@
+> @event-planner/server@0.1.0 pretest
+> npm run build
+
+
+> @event-planner/server@0.1.0 build
+> prisma generate && tsc -p tsconfig.json
+
+Environment variables loaded from .env
+Prisma schema loaded from prisma\schema.prisma
+
+✔ Generated Prisma Client (v6.19.3) to .\..\node_modules\@prisma\client in 183ms
+
+Start by importing your Prisma Client (See: https://pris.ly/d/importing-client)
+
+Tip: Interested in query caching in just a few lines of code? Try Accelerate today! https://pris.ly/tip-3-accelerate
+
+
+> @event-planner/server@0.1.0 test
+> vitest run
+
+
+ RUN  v4.1.12 C:/Users/chuti/Documents/SE_GPRJ3/server
+
+ ✓ tests/api/attendance.test.ts (7 tests) 5475ms
+ ✓ tests/unit/attendance.test.ts (14 tests) 7ms
+ ✓ tests/api/foundation.test.ts (5 tests) 27103ms
+   ✓ T-19: fresh migration, repeat seed, changed passwords and edited events survive  14018ms
+   ✓ T-19: two real API process starts preserve every existing row  5323ms
+ ✓ tests/api/registrations.test.ts (14 tests) 18509ms
+     ✓ T-20: one cancellation at start minus 1 ms persists across reads and frees one seat  2219ms
+     ✓ T-22: rebook with a new ID, then another participant takes the freed seat  715ms
+     ✓ T-23: only the authenticated holder with valid CSRF can cancel  561ms
+     ✓ 201 ACTIVE for the session participant, row stored, remainingPlaces drops, same id in a new session  476ms
+     ✓ five concurrent requests from the same participant store exactly one ACTIVE row  2126ms
+     ✓ capacity 1 and ten participants at once: exactly one 201, nine 409 EVENT_FULL, one ACTIVE row  3200ms
+     ✓ draft 404, missing 404, started 409 REGISTRATION_CLOSED, organizer 403; no rows inserted  449ms
+     ✓ registration endpoints require a session, the participant role and a CSRF token  328ms
+     ✓ mine lists only own registrations with event details; another participant gets 404; survives an app restart  2547ms
+     ✓ after the cutoff an organizer still gets 403 and an already registered participant gets REGISTRATION_CLOSED, keeping one ACTIVE registration  457ms
+ ✓ tests/api/auth.test.ts (15 tests) 10652ms
+     ✓ valid credentials return the stored identity, a CSRF token and an HttpOnly SameSite=Lax sid cookie  2659ms
+     ✓ wrong password and unknown email return the identical 401 with no cookie and no session  756ms
+     ✓ stored hash differs from the password and no response exposes hashes or tokens  365ms
+     ✓ a session past its absolute expiry is rejected with 401  341ms
+     ✓ expiry is absolute: using the session does not extend expiresAt  353ms
+     ✓ requireRole returns 403 for the wrong role and passes the right role  622ms
+     ✓ a state changing request without or with a wrong X-CSRF-Token returns 403 and changes nothing  773ms
+     ✓ requireCsrf lets safe methods through without a token  445ms
+     ✓ role or userId in the login body is ignored; identity comes from the stored account  442ms
+     ✓ logout revokes the session, clears the cookie and the replayed old cookie is rejected  427ms
+     ✓ logging out one session leaves the user's other sessions working  857ms
+ ✓ tests/api/event-editing.test.ts (15 tests) 9376ms
+     ✓ ten concurrent races: always one of the two outcomes and the ACTIVE count never exceeds capacity  2687ms
+ ✓ tests/api/event-cancellation.test.ts (8 tests) 8531ms
+     ✓ ten concurrent races: cancel always succeeds, the booking is 201 (then organizer-cancelled) or 404, and zero ACTIVE remain  2458ms
+ ✓ tests/api/events.test.ts (26 tests) 8098ms
+     ✓ T-08 repeated and concurrent publication changes state only once; past start rejected  2157ms
+ ✓ tests/api/check-in.test.ts (8 tests) 7646ms
+     ✓ two concurrent check-ins: exactly one 200 and one 409 ALREADY_CHECKED_IN, one timestamp  2100ms
+ ✓ tests/api/roster.test.ts (10 tests) 5418ms
+ ✓ tests/api/registration-capacity.test.ts (1 test) 4900ms
+     ✓ capacity 2 with two ACTIVE registrations: a third participant gets 409 EVENT_FULL and nothing is stored  2659ms
+ ✓ tests/api/cloud-ready.test.ts (6 tests) 2138ms
+     ✓ GET /api/ready answers 200 when PostgreSQL responds  2067ms
+ ✓ tests/unit/password.test.ts (4 tests) 1114ms
+     ✓ hash is bcrypt cost 12, differs from plaintext and verifies only the right password  663ms
+     ✓ two hashes of the same password differ (salted)  447ms
+ ✓ tests/unit/events.test.ts (19 tests) 13ms
+ ✓ tests/unit/registration-rules.test.ts (14 tests) 6ms
+ ✓ tests/unit/test-database.test.ts (7 tests) 5ms
+ ✓ tests/unit/check-in-rules.test.ts (2 tests) 5ms
+
+ Test Files  17 passed (17)
+      Tests  175 passed (175)
+   Start at  21:18:59
+   Duration  123.88s (transform 858ms, setup 0ms, import 4.95s, tests 109.00s, environment 2ms)

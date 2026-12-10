@@ -1,0 +1,2512 @@
+> @event-planner/client@0.1.0 test
+> vitest run
+
+
+ RUN  v4.1.12 C:/Users/chuti/Documents/SE_GPRJ3/client
+
+ ✓ tests/CheckIn.test.tsx (2 tests) 530ms
+   ✓ Check in sends POST with CSRF, shows the saved Bangkok time, and a reload shows the same  463ms
+ ✓ tests/Roster.test.tsx (11 tests) 751ms
+   ✓ T-16: My events links to the owner roster with ordered stored fields and count  456ms
+ ✓ tests/App.test.tsx (10 tests) 907ms
+ ✓ tests/Registrations.test.tsx (16 tests) 1174ms
+   ✓ T-20: confirm cancellation, then reload the saved receipt without a cancel action  455ms
+ ✓ tests/Events.test.tsx (21 tests) 1784ms
+     ✓ create saves Bangkok time as UTC, navigates to draft and confirms publication  656ms
+ ❯ tests/Attendance.test.tsx (10 tests | 8 failed) 8278ms
+     × before the end: counts with "Not checked in yet" and no no-shows 1102ms
+     × after the end: the unchecked registrations are shown as no-shows 1028ms
+     × a check-in from the roster refreshes the panel 1021ms
+     × a failed load shows an alert and can be retried 1009ms
+     ✓ a draft gets no panel and no attendance request 28ms
+     ✓ a participant gets no panel and no attendance request 15ms
+     × My events links to the summary: rows in order, totals row and a CSV download link 1010ms
+     × no events shows the empty state instead of a table 1022ms
+     × a failed load shows the server message 1025ms
+     × a participant cannot open the summary page and no summary request is sent 1011ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 8 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/Attendance.test.tsx > T-40 (UI) / AC-40: attendance panel on the owner event page > before the end: 
+counts with "Not checked in yet" and no no-shows
+TestingLibraryElementError: Unable to find role="region" and name "Attendance"
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <header
+      class="app-header"
+    >
+      <span
+        class="brand"
+      >
+        Event Planner
+      </span>
+      <nav
+        aria-label="Main"
+      >
+        <a
+          class=""
+          data-discover="true"
+          href="/organizer/events"
+        >
+          My events
+        </a>
+        <a
+          class=""
+          data-discover="true"
+          href="/events"
+        >
+          Events
+        </a>
+      </nav>
+      <div
+        class="account"
+      >
+        <span
+          class="user-name"
+        >
+          Organizer One
+        </span>
+        <span
+          class="role-badge"
+        >
+          Organizer
+        </span>
+        <button
+          class="secondary"
+          type="button"
+        >
+          Logout
+        </button>
+      </div>
+    </header>
+    <main
+      class="page"
+    >
+      <section
+        class="events-page"
+      >
+        <a
+          class="event-action"
+          data-discover="true"
+          href="/organizer/events"
+        >
+          Back to 
+          My events
+        </a>
+        <article
+          class="event-card"
+        >
+          <h1>
+            Attendance workshop
+          </h1>
+          <span
+            class="role-badge"
+          >
+            Published
+          </span>
+          <p
+            class="event-description"
+          />
+          <p>
+            Room 1
+          </p>
+          <p>
+            Start: 
+            20 Nov 2099, 14:00
+             (Bangkok)
+          </p>
+          <p>
+            End: 
+            20 Nov 2099, 16:00
+             (Bangkok)
+          </p>
+          <p>
+            Organizer: 
+            Organizer One
+          </p>
+          <p>
+            7 places left
+          </p>
+          <button
+            class="secondary"
+          >
+            Cancel event
+          </button>
+          <a
+            class="event-action"
+            data-discover="true"
+            href="/organizer/events/7/edit"
+          >
+            Edit event
+          </a>
+          <section
+            aria-labelledby="roster-heading"
+            class="roster-panel"
+          >
+            <h2
+              id="roster-heading"
+            >
+              Roster
+            </h2>
+            <p>
+              1
+               of 
+              10
+               places taken
+            </p>
+            <table
+              class="roster-table"
+            >
+              <caption>
+                Event registrations
+              </caption>
+              <thead>
+                <tr>
+                  <th
+                    scope="col"
+                  >
+                    Registration ID
+                  </th>
+                  <th
+                    scope="col"
+                  >
+                    Participant
+                  </th>
+                  <th
+                    scope="col"
+                  >
+                    Email
+                  </th>
+                  <th
+                    scope="col"
+                  >
+                    Status
+                  </th>
+                  <th
+                    scope="col"
+                  >
+                    Registered (Bangkok)
+                  </th>
+                  <th
+                    scope="col"
+                  >
+                    Checked in (Bangkok)
+                  </th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td
+                    data-label="Registration ID"
+                  >
+                    11
+                  </td>
+                  <td
+                    data-label="Participant"
+                  >
+                    First Participant
+                  </td>
+                  <td
+                    data-label="Email"
+                  >
+                    first@example.test
+                  </td>
+                  <td
+                    data-label="Status"
+                  >
+                    ACTIVE
+                  </td>
+                  <td
+                    data-label="Registered (Bangkok)"
+                  >
+                    <time
+                      datetime="2099-11-06T01:00:00Z"
+                    >
+                      6 Nov 2099, 08:00
+                    </time>
+                  </td>
+                  <td
+                    data-label="Checked in (Bangkok)"
+                  >
+                    <button
+                      aria-label="Check in First Participant"
+                      class="secondary"
+                    >
+                      Check in
+                    </button>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </section>
+        </article>
+      </section>
+    </main>
+  </div>
+</body>
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <header
+      class="app-header"
+    >
+      <span
+        class="brand"
+      >
+        Event Planner
+      </span>
+      <nav
+        aria-label="Main"
+      >
+        <a
+          class=""
+          data-discover="true"
+          href="/organizer/events"
+        >
+          My events
+        </a>
+        <a
+          class=""
+          data-discover="true"
+          href="/events"
+        >
+          Events
+        </a>
+      </nav>
+      <div
+        class="account"
+      >
+        <span
+          class="user-name"
+        >
+          Organizer One
+        </span>
+        <span
+          class="role-badge"
+        >
+          Organizer
+        </span>
+        <button
+          class="secondary"
+          type="button"
+        >
+          Logout
+        </button>
+      </div>
+    </header>
+    <main
+      class="page"
+    >
+      <section
+        class="events-page"
+      >
+        <a
+          class="event-action"
+          data-discover="true"
+          href="/organizer/events"
+        >
+          Back to 
+          My events
+        </a>
+        <article
+          class="event-card"
+        >
+          <h1>
+            Attendance workshop
+          </h1>
+          <span
+            class="role-badge"
+          >
+            Published
+          </span>
+          <p
+            class="event-description"
+          />
+          <p>
+            Room 1
+          </p>
+          <p>
+            Start: 
+            20 Nov 2099, 14:00
+             (Bangkok)
+          </p>
+          <p>
+            End: 
+            20 Nov 2099, 16:00
+             (Bangkok)
+          </p>
+          <p>
+            Organizer: 
+            Organizer One
+          </p>
+          <p>
+            7 places left
+          </p>
+          <button
+            class="secondary"
+          >
+            Cancel event
+          </button>
+          <a
+            class="event-action"
+            data-discover="true"
+            href="/organizer/events/7/edit"
+          >
+            Edit event
+          </a>
+          <section
+            aria-labelledby="roster-heading"
+            class="roster-panel"
+          >
+            <h2
+              id="roster-heading"
+            >
+              Roster
+            </h2>
+            <p>
+              1
+               of 
+              10
+               places taken
+            </p>
+            <table
+              class="roster-table"
+            >
+              <caption>
+                Event registrations
+              </caption>
+              <thead>
+                <tr>
+                  <th
+                    scope="col"
+                  >
+                    Registration ID
+                  </th>
+                  <th
+                    scope="col"
+                  >
+                    Participant
+                  </th>
+                  <th
+                    scope="col"
+                  >
+                    Email
+                  </th>
+                  <th
+                    scope="col"
+                  >
+                    Status
+                  </th>
+                  <th
+                    scope="col"
+                  >
+                    Registered (Bangkok)
+                  </th>
+                  <th
+                    scope="col"
+                  >
+                    Checked in (Bangkok)
+                  </th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td
+                    data-label="Registration ID"
+                  >
+                    11
+                  </td>
+                  <td
+                    data-label="Participant"
+                  >
+                    First Participant
+                  </td>
+                  <td
+                    data-label="Email"
+                  >
+                    first@example.test
+                  </td>
+                  <td
+                    data-label="Status"
+                  >
+                    ACTIVE
+                  </td>
+                  <td
+                    data-label="Registered (Bangkok)"
+                  >
+                    <time
+                      datetime="2099-11-06T01:00:00Z"
+                    >
+                      6 Nov 2099, 08:00
+                    </time>
+                  </td>
+                  <td
+                    data-label="Checked in (Bangkok)"
+                  >
+                    <button
+                      aria-label="Check in First Participant"
+                      class="secondary"
+                    >
+                      Check in
+                    </button>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </section>
+        </article>
+      </section>
+    </main>
+  </div>
+</body>
+ ❯ waitForWrapper ../node_modules/@testing-library/dom/dist/wait-for.js:163:27
+ ❯ ../node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+ ❯ tests/Attendance.test.tsx:53:31
+     51|   test('before the end: counts with "Not checked in yet" and no no-sho…
+     52|     renderAt('/organizer/events/7');
+     53|     await within(await screen.findByRole('region', { name: 'Attendance…
+       |                               ^
+     54|     expect(valueOf('Registered')).toBe('3');
+     55|     expect(valueOf('Checked in')).toBe('1');
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/8]⎯
+
+ FAIL  tests/Attendance.test.tsx > T-40 (UI) / AC-40: attendance panel on the owner event page > after the end: the 
+unchecked registrations are shown as no-shows
+TestingLibraryElementError: Unable to find role="region" and name "Attendance"
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <header
+      class="app-header"
+    >
+      <span
+        class="brand"
+      >
+        Event Planner
+      </span>
+      <nav
+        aria-label="Main"
+      >
+        <a
+          class=""
+          data-discover="true"
+          href="/organizer/events"
+        >
+          My events
+        </a>
+        <a
+          class=""
+          data-discover="true"
+          href="/events"
+        >
+          Events
+        </a>
+      </nav>
+      <div
+        class="account"
+      >
+        <span
+          class="user-name"
+        >
+          Organizer One
+        </span>
+        <span
+          class="role-badge"
+        >
+          Organizer
+        </span>
+        <button
+          class="secondary"
+          type="button"
+        >
+          Logout
+        </button>
+      </div>
+    </header>
+    <main
+      class="page"
+    >
+      <section
+        class="events-page"
+      >
+        <a
+          class="event-action"
+          data-discover="true"
+          href="/organizer/events"
+        >
+          Back to 
+          My events
+        </a>
+        <article
+          class="event-card"
+        >
+          <h1>
+            Attendance workshop
+          </h1>
+          <span
+            class="role-badge"
+          >
+            Published
+          </span>
+          <p
+            class="event-description"
+          />
+          <p>
+            Room 1
+          </p>
+          <p>
+            Start: 
+            20 Nov 2099, 14:00
+             (Bangkok)
+          </p>
+          <p>
+            End: 
+            20 Nov 2099, 16:00
+             (Bangkok)
+          </p>
+          <p>
+            Organizer: 
+            Organizer One
+          </p>
+          <p>
+            7 places left
+          </p>
+          <button
+            class="secondary"
+          >
+            Cancel event
+          </button>
+          <a
+            class="event-action"
+            data-discover="true"
+            href="/organizer/events/7/edit"
+          >
+            Edit event
+          </a>
+          <section
+            aria-labelledby="roster-heading"
+            class="roster-panel"
+          >
+            <h2
+              id="roster-heading"
+            >
+              Roster
+            </h2>
+            <p>
+              1
+               of 
+              10
+               places taken
+            </p>
+            <table
+              class="roster-table"
+            >
+              <caption>
+                Event registrations
+              </caption>
+              <thead>
+                <tr>
+                  <th
+                    scope="col"
+                  >
+                    Registration ID
+                  </th>
+                  <th
+                    scope="col"
+                  >
+                    Participant
+                  </th>
+                  <th
+                    scope="col"
+                  >
+                    Email
+                  </th>
+                  <th
+                    scope="col"
+                  >
+                    Status
+                  </th>
+                  <th
+                    scope="col"
+                  >
+                    Registered (Bangkok)
+                  </th>
+                  <th
+                    scope="col"
+                  >
+                    Checked in (Bangkok)
+                  </th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td
+                    data-label="Registration ID"
+                  >
+                    11
+                  </td>
+                  <td
+                    data-label="Participant"
+                  >
+                    First Participant
+                  </td>
+                  <td
+                    data-label="Email"
+                  >
+                    first@example.test
+                  </td>
+                  <td
+                    data-label="Status"
+                  >
+                    ACTIVE
+                  </td>
+                  <td
+                    data-label="Registered (Bangkok)"
+                  >
+                    <time
+                      datetime="2099-11-06T01:00:00Z"
+                    >
+                      6 Nov 2099, 08:00
+                    </time>
+                  </td>
+                  <td
+                    data-label="Checked in (Bangkok)"
+                  >
+                    <button
+                      aria-label="Check in First Participant"
+                      class="secondary"
+                    >
+                      Check in
+                    </button>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </section>
+        </article>
+      </section>
+    </main>
+  </div>
+</body>
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <header
+      class="app-header"
+    >
+      <span
+        class="brand"
+      >
+        Event Planner
+      </span>
+      <nav
+        aria-label="Main"
+      >
+        <a
+          class=""
+          data-discover="true"
+          href="/organizer/events"
+        >
+          My events
+        </a>
+        <a
+          class=""
+          data-discover="true"
+          href="/events"
+        >
+          Events
+        </a>
+      </nav>
+      <div
+        class="account"
+      >
+        <span
+          class="user-name"
+        >
+          Organizer One
+        </span>
+        <span
+          class="role-badge"
+        >
+          Organizer
+        </span>
+        <button
+          class="secondary"
+          type="button"
+        >
+          Logout
+        </button>
+      </div>
+    </header>
+    <main
+      class="page"
+    >
+      <section
+        class="events-page"
+      >
+        <a
+          class="event-action"
+          data-discover="true"
+          href="/organizer/events"
+        >
+          Back to 
+          My events
+        </a>
+        <article
+          class="event-card"
+        >
+          <h1>
+            Attendance workshop
+          </h1>
+          <span
+            class="role-badge"
+          >
+            Published
+          </span>
+          <p
+            class="event-description"
+          />
+          <p>
+            Room 1
+          </p>
+          <p>
+            Start: 
+            20 Nov 2099, 14:00
+             (Bangkok)
+          </p>
+          <p>
+            End: 
+            20 Nov 2099, 16:00
+             (Bangkok)
+          </p>
+          <p>
+            Organizer: 
+            Organizer One
+          </p>
+          <p>
+            7 places left
+          </p>
+          <button
+            class="secondary"
+          >
+            Cancel event
+          </button>
+          <a
+            class="event-action"
+            data-discover="true"
+            href="/organizer/events/7/edit"
+          >
+            Edit event
+          </a>
+          <section
+            aria-labelledby="roster-heading"
+            class="roster-panel"
+          >
+            <h2
+              id="roster-heading"
+            >
+              Roster
+            </h2>
+            <p>
+              1
+               of 
+              10
+               places taken
+            </p>
+            <table
+              class="roster-table"
+            >
+              <caption>
+                Event registrations
+              </caption>
+              <thead>
+                <tr>
+                  <th
+                    scope="col"
+                  >
+                    Registration ID
+                  </th>
+                  <th
+                    scope="col"
+                  >
+                    Participant
+                  </th>
+                  <th
+                    scope="col"
+                  >
+                    Email
+                  </th>
+                  <th
+                    scope="col"
+                  >
+                    Status
+                  </th>
+                  <th
+                    scope="col"
+                  >
+                    Registered (Bangkok)
+                  </th>
+                  <th
+                    scope="col"
+                  >
+                    Checked in (Bangkok)
+                  </th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td
+                    data-label="Registration ID"
+                  >
+                    11
+                  </td>
+                  <td
+                    data-label="Participant"
+                  >
+                    First Participant
+                  </td>
+                  <td
+                    data-label="Email"
+                  >
+                    first@example.test
+                  </td>
+                  <td
+                    data-label="Status"
+                  >
+                    ACTIVE
+                  </td>
+                  <td
+                    data-label="Registered (Bangkok)"
+                  >
+                    <time
+                      datetime="2099-11-06T01:00:00Z"
+                    >
+                      6 Nov 2099, 08:00
+                    </time>
+                  </td>
+                  <td
+                    data-label="Checked in (Bangkok)"
+                  >
+                    <button
+                      aria-label="Check in First Participant"
+                      class="secondary"
+                    >
+                      Check in
+                    </button>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </section>
+        </article>
+      </section>
+    </main>
+  </div>
+</body>
+ ❯ waitForWrapper ../node_modules/@testing-library/dom/dist/wait-for.js:163:27
+ ❯ ../node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+ ❯ tests/Attendance.test.tsx:64:31
+     62|     routes['GET /api/events/7/attendance'] = { status: 200, body: repo…
+     63|     renderAt('/organizer/events/7');
+     64|     await within(await screen.findByRole('region', { name: 'Attendance…
+       |                               ^
+     65|     expect(valueOf('No-shows')).toBe('2');
+     66|     expect(within(panel()).queryByText('Not checked in yet')).not.toBe…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/8]⎯
+
+ FAIL  tests/Attendance.test.tsx > T-40 (UI) / AC-40: attendance panel on the owner event page > a check-in from the 
+roster refreshes the panel
+TestingLibraryElementError: Unable to find role="region" and name "Attendance"
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <header
+      class="app-header"
+    >
+      <span
+        class="brand"
+      >
+        Event Planner
+      </span>
+      <nav
+        aria-label="Main"
+      >
+        <a
+          class=""
+          data-discover="true"
+          href="/organizer/events"
+        >
+          My events
+        </a>
+        <a
+          class=""
+          data-discover="true"
+          href="/events"
+        >
+          Events
+        </a>
+      </nav>
+      <div
+        class="account"
+      >
+        <span
+          class="user-name"
+        >
+          Organizer One
+        </span>
+        <span
+          class="role-badge"
+        >
+          Organizer
+        </span>
+        <button
+          class="secondary"
+          type="button"
+        >
+          Logout
+        </button>
+      </div>
+    </header>
+    <main
+      class="page"
+    >
+      <section
+        class="events-page"
+      >
+        <a
+          class="event-action"
+          data-discover="true"
+          href="/organizer/events"
+        >
+          Back to 
+          My events
+        </a>
+        <article
+          class="event-card"
+        >
+          <h1>
+            Attendance workshop
+          </h1>
+          <span
+            class="role-badge"
+          >
+            Published
+          </span>
+          <p
+            class="event-description"
+          />
+          <p>
+            Room 1
+          </p>
+          <p>
+            Start: 
+            20 Nov 2099, 14:00
+             (Bangkok)
+          </p>
+          <p>
+            End: 
+            20 Nov 2099, 16:00
+             (Bangkok)
+          </p>
+          <p>
+            Organizer: 
+            Organizer One
+          </p>
+          <p>
+            7 places left
+          </p>
+          <button
+            class="secondary"
+          >
+            Cancel event
+          </button>
+          <a
+            class="event-action"
+            data-discover="true"
+            href="/organizer/events/7/edit"
+          >
+            Edit event
+          </a>
+          <section
+            aria-labelledby="roster-heading"
+            class="roster-panel"
+          >
+            <h2
+              id="roster-heading"
+            >
+              Roster
+            </h2>
+            <p>
+              1
+               of 
+              10
+               places taken
+            </p>
+            <table
+              class="roster-table"
+            >
+              <caption>
+                Event registrations
+              </caption>
+              <thead>
+                <tr>
+                  <th
+                    scope="col"
+                  >
+                    Registration ID
+                  </th>
+                  <th
+                    scope="col"
+                  >
+                    Participant
+                  </th>
+                  <th
+                    scope="col"
+                  >
+                    Email
+                  </th>
+                  <th
+                    scope="col"
+                  >
+                    Status
+                  </th>
+                  <th
+                    scope="col"
+                  >
+                    Registered (Bangkok)
+                  </th>
+                  <th
+                    scope="col"
+                  >
+                    Checked in (Bangkok)
+                  </th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td
+                    data-label="Registration ID"
+                  >
+                    11
+                  </td>
+                  <td
+                    data-label="Participant"
+                  >
+                    First Participant
+                  </td>
+                  <td
+                    data-label="Email"
+                  >
+                    first@example.test
+                  </td>
+                  <td
+                    data-label="Status"
+                  >
+                    ACTIVE
+                  </td>
+                  <td
+                    data-label="Registered (Bangkok)"
+                  >
+                    <time
+                      datetime="2099-11-06T01:00:00Z"
+                    >
+                      6 Nov 2099, 08:00
+                    </time>
+                  </td>
+                  <td
+                    data-label="Checked in (Bangkok)"
+                  >
+                    <button
+                      aria-label="Check in First Participant"
+                      class="secondary"
+                    >
+                      Check in
+                    </button>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </section>
+        </article>
+      </section>
+    </main>
+  </div>
+</body>
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <header
+      class="app-header"
+    >
+      <span
+        class="brand"
+      >
+        Event Planner
+      </span>
+      <nav
+        aria-label="Main"
+      >
+        <a
+          class=""
+          data-discover="true"
+          href="/organizer/events"
+        >
+          My events
+        </a>
+        <a
+          class=""
+          data-discover="true"
+          href="/events"
+        >
+          Events
+        </a>
+      </nav>
+      <div
+        class="account"
+      >
+        <span
+          class="user-name"
+        >
+          Organizer One
+        </span>
+        <span
+          class="role-badge"
+        >
+          Organizer
+        </span>
+        <button
+          class="secondary"
+          type="button"
+        >
+          Logout
+        </button>
+      </div>
+    </header>
+    <main
+      class="page"
+    >
+      <section
+        class="events-page"
+      >
+        <a
+          class="event-action"
+          data-discover="true"
+          href="/organizer/events"
+        >
+          Back to 
+          My events
+        </a>
+        <article
+          class="event-card"
+        >
+          <h1>
+            Attendance workshop
+          </h1>
+          <span
+            class="role-badge"
+          >
+            Published
+          </span>
+          <p
+            class="event-description"
+          />
+          <p>
+            Room 1
+          </p>
+          <p>
+            Start: 
+            20 Nov 2099, 14:00
+             (Bangkok)
+          </p>
+          <p>
+            End: 
+            20 Nov 2099, 16:00
+             (Bangkok)
+          </p>
+          <p>
+            Organizer: 
+            Organizer One
+          </p>
+          <p>
+            7 places left
+          </p>
+          <button
+            class="secondary"
+          >
+            Cancel event
+          </button>
+          <a
+            class="event-action"
+            data-discover="true"
+            href="/organizer/events/7/edit"
+          >
+            Edit event
+          </a>
+          <section
+            aria-labelledby="roster-heading"
+            class="roster-panel"
+          >
+            <h2
+              id="roster-heading"
+            >
+              Roster
+            </h2>
+            <p>
+              1
+               of 
+              10
+               places taken
+            </p>
+            <table
+              class="roster-table"
+            >
+              <caption>
+                Event registrations
+              </caption>
+              <thead>
+                <tr>
+                  <th
+                    scope="col"
+                  >
+                    Registration ID
+                  </th>
+                  <th
+                    scope="col"
+                  >
+                    Participant
+                  </th>
+                  <th
+                    scope="col"
+                  >
+                    Email
+                  </th>
+                  <th
+                    scope="col"
+                  >
+                    Status
+                  </th>
+                  <th
+                    scope="col"
+                  >
+                    Registered (Bangkok)
+                  </th>
+                  <th
+                    scope="col"
+                  >
+                    Checked in (Bangkok)
+                  </th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td
+                    data-label="Registration ID"
+                  >
+                    11
+                  </td>
+                  <td
+                    data-label="Participant"
+                  >
+                    First Participant
+                  </td>
+                  <td
+                    data-label="Email"
+                  >
+                    first@example.test
+                  </td>
+                  <td
+                    data-label="Status"
+                  >
+                    ACTIVE
+                  </td>
+                  <td
+                    data-label="Registered (Bangkok)"
+                  >
+                    <time
+                      datetime="2099-11-06T01:00:00Z"
+                    >
+                      6 Nov 2099, 08:00
+                    </time>
+                  </td>
+                  <td
+                    data-label="Checked in (Bangkok)"
+                  >
+                    <button
+                      aria-label="Check in First Participant"
+                      class="secondary"
+                    >
+                      Check in
+                    </button>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </section>
+        </article>
+      </section>
+    </main>
+  </div>
+</body>
+ ❯ waitForWrapper ../node_modules/@testing-library/dom/dist/wait-for.js:163:27
+ ❯ ../node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+ ❯ tests/Attendance.test.tsx:72:31
+     70|     routes['POST /api/registrations/11/check-in'] = { status: 200, bod…
+     71|     renderAt('/organizer/events/7');
+     72|     await within(await screen.findByRole('region', { name: 'Attendance…
+       |                               ^
+     73|     expect(attendanceCalls()).toBe(1);
+     74|     routes['GET /api/events/7/attendance'] = { status: 200, body: repo…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/8]⎯
+
+ FAIL  tests/Attendance.test.tsx > T-40 (UI) / AC-40: attendance panel on the owner event page > a failed load shows 
+an alert and can be retried
+TestingLibraryElementError: Unable to find role="region" and name "Attendance"
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <header
+      class="app-header"
+    >
+      <span
+        class="brand"
+      >
+        Event Planner
+      </span>
+      <nav
+        aria-label="Main"
+      >
+        <a
+          class=""
+          data-discover="true"
+          href="/organizer/events"
+        >
+          My events
+        </a>
+        <a
+          class=""
+          data-discover="true"
+          href="/events"
+        >
+          Events
+        </a>
+      </nav>
+      <div
+        class="account"
+      >
+        <span
+          class="user-name"
+        >
+          Organizer One
+        </span>
+        <span
+          class="role-badge"
+        >
+          Organizer
+        </span>
+        <button
+          class="secondary"
+          type="button"
+        >
+          Logout
+        </button>
+      </div>
+    </header>
+    <main
+      class="page"
+    >
+      <section
+        class="events-page"
+      >
+        <a
+          class="event-action"
+          data-discover="true"
+          href="/organizer/events"
+        >
+          Back to 
+          My events
+        </a>
+        <article
+          class="event-card"
+        >
+          <h1>
+            Attendance workshop
+          </h1>
+          <span
+            class="role-badge"
+          >
+            Published
+          </span>
+          <p
+            class="event-description"
+          />
+          <p>
+            Room 1
+          </p>
+          <p>
+            Start: 
+            20 Nov 2099, 14:00
+             (Bangkok)
+          </p>
+          <p>
+            End: 
+            20 Nov 2099, 16:00
+             (Bangkok)
+          </p>
+          <p>
+            Organizer: 
+            Organizer One
+          </p>
+          <p>
+            7 places left
+          </p>
+          <button
+            class="secondary"
+          >
+            Cancel event
+          </button>
+          <a
+            class="event-action"
+            data-discover="true"
+            href="/organizer/events/7/edit"
+          >
+            Edit event
+          </a>
+          <section
+            aria-labelledby="roster-heading"
+            class="roster-panel"
+          >
+            <h2
+              id="roster-heading"
+            >
+              Roster
+            </h2>
+            <p>
+              1
+               of 
+              10
+               places taken
+            </p>
+            <table
+              class="roster-table"
+            >
+              <caption>
+                Event registrations
+              </caption>
+              <thead>
+                <tr>
+                  <th
+                    scope="col"
+                  >
+                    Registration ID
+                  </th>
+                  <th
+                    scope="col"
+                  >
+                    Participant
+                  </th>
+                  <th
+                    scope="col"
+                  >
+                    Email
+                  </th>
+                  <th
+                    scope="col"
+                  >
+                    Status
+                  </th>
+                  <th
+                    scope="col"
+                  >
+                    Registered (Bangkok)
+                  </th>
+                  <th
+                    scope="col"
+                  >
+                    Checked in (Bangkok)
+                  </th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td
+                    data-label="Registration ID"
+                  >
+                    11
+                  </td>
+                  <td
+                    data-label="Participant"
+                  >
+                    First Participant
+                  </td>
+                  <td
+                    data-label="Email"
+                  >
+                    first@example.test
+                  </td>
+                  <td
+                    data-label="Status"
+                  >
+                    ACTIVE
+                  </td>
+                  <td
+                    data-label="Registered (Bangkok)"
+                  >
+                    <time
+                      datetime="2099-11-06T01:00:00Z"
+                    >
+                      6 Nov 2099, 08:00
+                    </time>
+                  </td>
+                  <td
+                    data-label="Checked in (Bangkok)"
+                  >
+                    <button
+                      aria-label="Check in First Participant"
+                      class="secondary"
+                    >
+                      Check in
+                    </button>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </section>
+        </article>
+      </section>
+    </main>
+  </div>
+</body>
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <header
+      class="app-header"
+    >
+      <span
+        class="brand"
+      >
+        Event Planner
+      </span>
+      <nav
+        aria-label="Main"
+      >
+        <a
+          class=""
+          data-discover="true"
+          href="/organizer/events"
+        >
+          My events
+        </a>
+        <a
+          class=""
+          data-discover="true"
+          href="/events"
+        >
+          Events
+        </a>
+      </nav>
+      <div
+        class="account"
+      >
+        <span
+          class="user-name"
+        >
+          Organizer One
+        </span>
+        <span
+          class="role-badge"
+        >
+          Organizer
+        </span>
+        <button
+          class="secondary"
+          type="button"
+        >
+          Logout
+        </button>
+      </div>
+    </header>
+    <main
+      class="page"
+    >
+      <section
+        class="events-page"
+      >
+        <a
+          class="event-action"
+          data-discover="true"
+          href="/organizer/events"
+        >
+          Back to 
+          My events
+        </a>
+        <article
+          class="event-card"
+        >
+          <h1>
+            Attendance workshop
+          </h1>
+          <span
+            class="role-badge"
+          >
+            Published
+          </span>
+          <p
+            class="event-description"
+          />
+          <p>
+            Room 1
+          </p>
+          <p>
+            Start: 
+            20 Nov 2099, 14:00
+             (Bangkok)
+          </p>
+          <p>
+            End: 
+            20 Nov 2099, 16:00
+             (Bangkok)
+          </p>
+          <p>
+            Organizer: 
+            Organizer One
+          </p>
+          <p>
+            7 places left
+          </p>
+          <button
+            class="secondary"
+          >
+            Cancel event
+          </button>
+          <a
+            class="event-action"
+            data-discover="true"
+            href="/organizer/events/7/edit"
+          >
+            Edit event
+          </a>
+          <section
+            aria-labelledby="roster-heading"
+            class="roster-panel"
+          >
+            <h2
+              id="roster-heading"
+            >
+              Roster
+            </h2>
+            <p>
+              1
+               of 
+              10
+               places taken
+            </p>
+            <table
+              class="roster-table"
+            >
+              <caption>
+                Event registrations
+              </caption>
+              <thead>
+                <tr>
+                  <th
+                    scope="col"
+                  >
+                    Registration ID
+                  </th>
+                  <th
+                    scope="col"
+                  >
+                    Participant
+                  </th>
+                  <th
+                    scope="col"
+                  >
+                    Email
+                  </th>
+                  <th
+                    scope="col"
+                  >
+                    Status
+                  </th>
+                  <th
+                    scope="col"
+                  >
+                    Registered (Bangkok)
+                  </th>
+                  <th
+                    scope="col"
+                  >
+                    Checked in (Bangkok)
+                  </th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td
+                    data-label="Registration ID"
+                  >
+                    11
+                  </td>
+                  <td
+                    data-label="Participant"
+                  >
+                    First Participant
+                  </td>
+                  <td
+                    data-label="Email"
+                  >
+                    first@example.test
+                  </td>
+                  <td
+                    data-label="Status"
+                  >
+                    ACTIVE
+                  </td>
+                  <td
+                    data-label="Registered (Bangkok)"
+                  >
+                    <time
+                      datetime="2099-11-06T01:00:00Z"
+                    >
+                      6 Nov 2099, 08:00
+                    </time>
+                  </td>
+                  <td
+                    data-label="Checked in (Bangkok)"
+                  >
+                    <button
+                      aria-label="Check in First Participant"
+                      class="secondary"
+                    >
+                      Check in
+                    </button>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </section>
+        </article>
+      </section>
+    </main>
+  </div>
+</body>
+ ❯ waitForWrapper ../node_modules/@testing-library/dom/dist/wait-for.js:163:27
+ ❯ ../node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+ ❯ tests/Attendance.test.tsx:84:38
+     82|     routes['GET /api/events/7/attendance'] = { status: 500, body: { er…
+     83|     renderAt('/organizer/events/7');
+     84|     expect(await within(await screen.findByRole('region', { name: 'Att…
+       |                                      ^
+     85|     routes['GET /api/events/7/attendance'] = { status: 200, body: repo…
+     86|     fireEvent.click(within(panel()).getByRole('button', { name: 'Retry…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/8]⎯
+
+ FAIL  tests/Attendance.test.tsx > T-41 (UI) / AC-41: attendance summary page > My events links to the summary: rows 
+in order, totals row and a CSV download link
+TestingLibraryElementError: Unable to find role="link" and name "Attendance summary"
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <header
+      class="app-header"
+    >
+      <span
+        class="brand"
+      >
+        Event Planner
+      </span>
+      <nav
+        aria-label="Main"
+      >
+        <a
+          aria-current="page"
+          class="active"
+          data-discover="true"
+          href="/organizer/events"
+        >
+          My events
+        </a>
+        <a
+          class=""
+          data-discover="true"
+          href="/events"
+        >
+          Events
+        </a>
+      </nav>
+      <div
+        class="account"
+      >
+        <span
+          class="user-name"
+        >
+          Organizer One
+        </span>
+        <span
+          class="role-badge"
+        >
+          Organizer
+        </span>
+        <button
+          class="secondary"
+          type="button"
+        >
+          Logout
+        </button>
+      </div>
+    </header>
+    <main
+      class="page"
+    >
+      <section
+        class="events-page"
+      >
+        <h1>
+          My events
+        </h1>
+        <a
+          class="event-action"
+          data-discover="true"
+          href="/organizer/events/new"
+        >
+          Create event
+        </a>
+        <table
+          class="event-table"
+        >
+          <thead>
+            <tr>
+              <th>
+                Title
+              </th>
+              <th>
+                Start (Bangkok)
+              </th>
+              <th>
+                Status
+              </th>
+              <th>
+                Registered / capacity
+              </th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>
+                <a
+                  data-discover="true"
+                  href="/organizer/events/7"
+                >
+                  Attendance workshop
+                </a>
+              </td>
+              <td>
+                20 Nov 2099, 14:00
+              </td>
+              <td>
+                <span
+                  class="role-badge"
+                >
+                  Published
+                </span>
+              </td>
+              <td>
+                3
+                 / 
+                10
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+    </main>
+  </div>
+</body>
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <header
+      class="app-header"
+    >
+      <span
+        class="brand"
+      >
+        Event Planner
+      </span>
+      <nav
+        aria-label="Main"
+      >
+        <a
+          aria-current="page"
+          class="active"
+          data-discover="true"
+          href="/organizer/events"
+        >
+          My events
+        </a>
+        <a
+          class=""
+          data-discover="true"
+          href="/events"
+        >
+          Events
+        </a>
+      </nav>
+      <div
+        class="account"
+      >
+        <span
+          class="user-name"
+        >
+          Organizer One
+        </span>
+        <span
+          class="role-badge"
+        >
+          Organizer
+        </span>
+        <button
+          class="secondary"
+          type="button"
+        >
+          Logout
+        </button>
+      </div>
+    </header>
+    <main
+      class="page"
+    >
+      <section
+        class="events-page"
+      >
+        <h1>
+          My events
+        </h1>
+        <a
+          class="event-action"
+          data-discover="true"
+          href="/organizer/events/new"
+        >
+          Create event
+        </a>
+        <table
+          class="event-table"
+        >
+          <thead>
+            <tr>
+              <th>
+                Title
+              </th>
+              <th>
+                Start (Bangkok)
+              </th>
+              <th>
+                Status
+              </th>
+              <th>
+                Registered / capacity
+              </th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>
+                <a
+                  data-discover="true"
+                  href="/organizer/events/7"
+                >
+                  Attendance workshop
+                </a>
+              </td>
+              <td>
+                20 Nov 2099, 14:00
+              </td>
+              <td>
+                <span
+                  class="role-badge"
+                >
+                  Published
+                </span>
+              </td>
+              <td>
+                3
+                 / 
+                10
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+    </main>
+  </div>
+</body>
+ ❯ waitForWrapper ../node_modules/@testing-library/dom/dist/wait-for.js:163:27
+ ❯ ../node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+ ❯ tests/Attendance.test.tsx:105:34
+    103|   test('My events links to the summary: rows in order, totals row and …
+    104|     renderAt('/organizer/events');
+    105|     fireEvent.click(await screen.findByRole('link', { name: 'Attendanc…
+       |                                  ^
+    106|     expect(await screen.findByRole('heading', { name: 'Attendance summ…
+    107|     const table = await screen.findByRole('table', { name: 'Attendance…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/8]⎯
+
+ FAIL  tests/Attendance.test.tsx > T-41 (UI) / AC-41: attendance summary page > no events shows the empty state 
+instead of a table
+TestingLibraryElementError: Unable to find an element with the text: No published events yet. This could be because the text is broken up by 
+multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <header
+      class="app-header"
+    >
+      <span
+        class="brand"
+      >
+        Event Planner
+      </span>
+      <nav
+        aria-label="Main"
+      >
+        <a
+          class=""
+          data-discover="true"
+          href="/organizer/events"
+        >
+          My events
+        </a>
+        <a
+          class=""
+          data-discover="true"
+          href="/events"
+        >
+          Events
+        </a>
+      </nav>
+      <div
+        class="account"
+      >
+        <span
+          class="user-name"
+        >
+          Organizer One
+        </span>
+        <span
+          class="role-badge"
+        >
+          Organizer
+        </span>
+        <button
+          class="secondary"
+          type="button"
+        >
+          Logout
+        </button>
+      </div>
+    </header>
+    <main
+      class="page"
+    >
+      <section>
+        <h1>
+          Page not found
+        </h1>
+        <p>
+          This page does not exist.
+        </p>
+      </section>
+    </main>
+  </div>
+</body>
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <header
+      class="app-header"
+    >
+      <span
+        class="brand"
+      >
+        Event Planner
+      </span>
+      <nav
+        aria-label="Main"
+      >
+        <a
+          class=""
+          data-discover="true"
+          href="/organizer/events"
+        >
+          My events
+        </a>
+        <a
+          class=""
+          data-discover="true"
+          href="/events"
+        >
+          Events
+        </a>
+      </nav>
+      <div
+        class="account"
+      >
+        <span
+          class="user-name"
+        >
+          Organizer One
+        </span>
+        <span
+          class="role-badge"
+        >
+          Organizer
+        </span>
+        <button
+          class="secondary"
+          type="button"
+        >
+          Logout
+        </button>
+      </div>
+    </header>
+    <main
+      class="page"
+    >
+      <section>
+        <h1>
+          Page not found
+        </h1>
+        <p>
+          This page does not exist.
+        </p>
+      </section>
+    </main>
+  </div>
+</body>
+ ❯ waitForWrapper ../node_modules/@testing-library/dom/dist/wait-for.js:163:27
+ ❯ ../node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+ ❯ tests/Attendance.test.tsx:123:25
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/8]⎯
+
+ FAIL  tests/Attendance.test.tsx > T-41 (UI) / AC-41: attendance summary page > a failed load shows the server message
+TestingLibraryElementError: Unable to find role="alert"
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <header
+      class="app-header"
+    >
+      <span
+        class="brand"
+      >
+        Event Planner
+      </span>
+      <nav
+        aria-label="Main"
+      >
+        <a
+          class=""
+          data-discover="true"
+          href="/organizer/events"
+        >
+          My events
+        </a>
+        <a
+          class=""
+          data-discover="true"
+          href="/events"
+        >
+          Events
+        </a>
+      </nav>
+      <div
+        class="account"
+      >
+        <span
+          class="user-name"
+        >
+          Organizer One
+        </span>
+        <span
+          class="role-badge"
+        >
+          Organizer
+        </span>
+        <button
+          class="secondary"
+          type="button"
+        >
+          Logout
+        </button>
+      </div>
+    </header>
+    <main
+      class="page"
+    >
+      <section>
+        <h1>
+
+ Test Files  1 failed | 5 passed (6)
+      Tests  8 failed | 62 passed (70)
+   Start at  21:17:31
+   Duration  11.75s (transform 1.83s, setup 4.53s, import 3.71s, tests 13.42s, environment 9.05s)
+
+          Page not found
+        </h1>
+        <p>
+          This page does not exist.
+        </p>
+      </section>
+    </main>
+  </div>
+</body>
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <header
+      class="app-header"
+    >
+      <span
+        class="brand"
+      >
+        Event Planner
+      </span>
+      <nav
+        aria-label="Main"
+      >
+        <a
+          class=""
+          data-discover="true"
+          href="/organizer/events"
+        >
+          My events
+        </a>
+        <a
+          class=""
+          data-discover="true"
+          href="/events"
+        >
+          Events
+        </a>
+      </nav>
+      <div
+        class="account"
+      >
+        <span
+          class="user-name"
+        >
+          Organizer One
+        </span>
+        <span
+          class="role-badge"
+        >
+          Organizer
+        </span>
+        <button
+          class="secondary"
+          type="button"
+        >
+          Logout
+        </button>
+      </div>
+    </header>
+    <main
+      class="page"
+    >
+      <section>
+        <h1>
+          Page not found
+        </h1>
+        <p>
+          This page does not exist.
+        </p>
+      </section>
+    </main>
+  </div>
+</body>
+ ❯ waitForWrapper ../node_modules/@testing-library/dom/dist/wait-for.js:163:27
+ ❯ ../node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+ ❯ tests/Attendance.test.tsx:130:25
+    128|     routes['GET /api/attendance/summary'] = { status: 500, body: { err…
+    129|     renderAt('/organizer/attendance');
+    130|     expect(await screen.findByRole('alert')).toHaveTextContent('An une…
+       |                         ^
+    131|     expect(screen.queryByText('No published events yet')).not.toBeInTh…
+    132|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/8]⎯
+
+ FAIL  tests/Attendance.test.tsx > T-41 (UI) / AC-41: attendance summary page > a participant cannot open the summary 
+page and no summary request is sent
+TestingLibraryElementError: Unable to find role="heading" and name "Access denied"
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <header
+      class="app-header"
+    >
+      <span
+        class="brand"
+      >
+        Event Planner
+      </span>
+      <nav
+        aria-label="Main"
+      >
+        <a
+          class=""
+          data-discover="true"
+          href="/events"
+        >
+          Events
+        </a>
+        <a
+          class=""
+          data-discover="true"
+          href="/registrations"
+        >
+          My registrations
+        </a>
+      </nav>
+      <div
+        class="account"
+      >
+        <span
+          class="user-name"
+        >
+          Organizer One
+        </span>
+        <span
+          class="role-badge"
+        >
+          Participant
+        </span>
+        <button
+          class="secondary"
+          type="button"
+        >
+          Logout
+        </button>
+      </div>
+    </header>
+    <main
+      class="page"
+    >
+      <section>
+        <h1>
+          Page not found
+        </h1>
+        <p>
+          This page does not exist.
+        </p>
+      </section>
+    </main>
+  </div>
+</body>
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <header
+      class="app-header"
+    >
+      <span
+        class="brand"
+      >
+        Event Planner
+      </span>
+      <nav
+        aria-label="Main"
+      >
+        <a
+          class=""
+          data-discover="true"
+          href="/events"
+        >
+          Events
+        </a>
+        <a
+          class=""
+          data-discover="true"
+          href="/registrations"
+        >
+          My registrations
+        </a>
+      </nav>
+      <div
+        class="account"
+      >
+        <span
+          class="user-name"
+        >
+          Organizer One
+        </span>
+        <span
+          class="role-badge"
+        >
+          Participant
+        </span>
+        <button
+          class="secondary"
+          type="button"
+        >
+          Logout
+        </button>
+      </div>
+    </header>
+    <main
+      class="page"
+    >
+      <section>
+        <h1>
+          Page not found
+        </h1>
+        <p>
+          This page does not exist.
+        </p>
+      </section>
+    </main>
+  </div>
+</body>
+ ❯ waitForWrapper ../node_modules/@testing-library/dom/dist/wait-for.js:163:27
+ ❯ ../node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+ ❯ tests/Attendance.test.tsx:137:25
+    135|     routes['GET /api/auth/me'] = { status: 200, body: { user: particip…
+    136|     renderAt('/organizer/attendance');
+    137|     expect(await screen.findByRole('heading', { name: 'Access denied' …
+       |                         ^
+    138|     expect(screen.queryByRole('heading', { name: 'Attendance summary' …
+    139|     expect(calls.some((c) => c.url === '/api/attendance/summary')).toB…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/8]⎯
+
+npm error Lifecycle script `test` failed with error:
+npm error code 1
+npm error path C:\Users\chuti\Documents\SE_GPRJ3\client
+npm error workspace @event-planner/client@0.1.0
+npm error location C:\Users\chuti\Documents\SE_GPRJ3\client
+npm error command failed
+npm error command C:\Windows\system32\cmd.exe /d /s /c vitest run

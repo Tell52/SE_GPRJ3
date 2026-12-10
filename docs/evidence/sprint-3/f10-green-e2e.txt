@@ -1,0 +1,37 @@
+> event-planner@0.1.0 test:e2e
+> npm run build --workspace server && npm test --workspace e2e
+
+
+> @event-planner/server@0.1.0 build
+> prisma generate && tsc -p tsconfig.json
+
+Environment variables loaded from .env
+Prisma schema loaded from prisma\schema.prisma
+
+✔ Generated Prisma Client (v6.19.3) to .\..\node_modules\@prisma\client in 92ms
+
+
+> @event-planner/e2e@0.1.0 test
+> playwright test
+
+
+Running 16 tests using 1 worker
+
+  ✓   1 [desktop] › tests\event-deadline.spec.ts:9:1 › T-27: a closed custom deadline keeps the upcoming event visible and removes Register (2.4s)
+  ✓   2 [desktop] › tests\event-deadline.spec.ts:32:1 › T-24: organizer can set, update and clear a deadline across reloads (1.6s)
+  ✓   3 [desktop] › tests\f10-attendance.spec.ts:11:1 › F-10: organizer opens the attendance summary, exports CSV and sees the event panel (1.2s)
+  ✓   4 [desktop] › tests\participant-cancellation.spec.ts:9:1 › T-20: cancel a saved receipt, reload it and see the freed place (2.3s)
+  ✓   5 [desktop] › tests\sprint1-journey.spec.ts:18:1 › T-18 / AC-18: publish, register, rejections, roster and restart persistence (21.5s)
+  ✓   6 [desktop] › tests\sprint2-release.spec.ts:10:1 › demo A: retrieve a cancelled receipt and reject repeat cancellation (2.5s)
+  ✓   7 [desktop] › tests\sprint2-release.spec.ts:37:1 › demo B: retrieve a saved edit and reject a different organizer at the API (4.1s)
+  ✓   8 [desktop] › tests\uat-findings.spec.ts:14:1 › UAT-F-01 (#45) and UAT-F-02 (#46): reload message and long title layout (2.3s)
+  ✓   9 [mobile] › tests\event-deadline.spec.ts:9:1 › T-27: a closed custom deadline keeps the upcoming event visible and removes Register (3.8s)
+  ✓  10 [mobile] › tests\event-deadline.spec.ts:32:1 › T-24: organizer can set, update and clear a deadline across reloads (3.0s)
+  ✓  11 [mobile] › tests\f10-attendance.spec.ts:11:1 › F-10: organizer opens the attendance summary, exports CSV and sees the event panel (2.2s)
+  ✓  12 [mobile] › tests\participant-cancellation.spec.ts:9:1 › T-20: cancel a saved receipt, reload it and see the freed place (2.2s)
+  ✓  13 [mobile] › tests\sprint1-journey.spec.ts:18:1 › T-18 / AC-18: publish, register, rejections, roster and restart persistence (23.0s)
+  ✓  14 [mobile] › tests\sprint2-release.spec.ts:10:1 › demo A: retrieve a cancelled receipt and reject repeat cancellation (2.4s)
+  ✓  15 [mobile] › tests\sprint2-release.spec.ts:37:1 › demo B: retrieve a saved edit and reject a different organizer at the API (4.0s)
+  ✓  16 [mobile] › tests\uat-findings.spec.ts:14:1 › UAT-F-01 (#45) and UAT-F-02 (#46): reload message and long title layout (2.5s)
+
+  16 passed (2.1m)
