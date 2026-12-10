@@ -106,3 +106,31 @@ Work was developed from `sprint1` commit `28be4c5e6d105d9a24f7851d4ac9e2338b62fd
 | Sprint records | [reviewer.md](docs/sprints/sprint-1/reviewer.md) (includes Team Contributions, Process Evidence Index), [ai-use.md](docs/sprints/sprint-1/ai-use.md) |
 | Index | [contracts.md](docs/sprints/sprint-1/contracts.md) (compatibility index only) |
 | Evidence files | `docs/evidence/sprint-1/` (screenshots and logs) |
+
+### Sprint 3 SYS-PERF benchmark (#75)
+
+From the repository root, with dependencies installed and the local
+`POSTGRES_PASSWORD` configured in the root `.env`, run:
+
+```powershell
+docker compose -p se-gprj3-perf -f compose.perf.yaml up -d --wait
+npm.cmd run build
+node --env-file=.env server/perf/run.mjs
+docker compose -p se-gprj3-perf -f compose.perf.yaml stop
+```
+
+Start with a shell without an application `DATABASE_URL` override. The runner
+accepts only the local perf connection (127.0.0.1:55435/event_planner_perf),
+migrates it and replaces its synthetic rows each run. It hashes `SEED_PASSWORD`
+once or generates a temporary account password when omitted. Run one benchmark
+at a time with other workloads idle. The script starts its own production API
+on an ephemeral loopback port, logs in before timing, and stops it on exit.
+
+T-43 checks 1,000 returned items per response. T-44 checks successful bookings,
+the final ACTIVE count and capacity. Each uses 500 measured requests at
+concurrency 10, excluding 20 list and 10 registration warm-ups. Times in ms
+cover send through full response body. Percentiles use nearest rank. A nonzero
+exit indicates a failed check or setup error. Reports under
+`docs/evidence/sprint-3/perf-<short-sha>.json` include run conditions and
+outcomes. Repeated runs on one SHA get a timestamp suffix. Rebuild and rerun
+on the assessed release commit to produce its own evidence.
