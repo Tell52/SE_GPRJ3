@@ -11,7 +11,7 @@ type Roster = {
   items: RosterItem[];
 };
 
-export function RosterPanel({ eventId }: { eventId: number }) {
+export function RosterPanel({ eventId, onCheckedIn }: { eventId: number; onCheckedIn?: () => void }) {
   const [data, setData] = useState<Roster | null>(null);
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(true);
@@ -25,6 +25,7 @@ export function RosterPanel({ eventId }: { eventId: number }) {
     try {
       const saved = await apiFetch<RosterItem>(`/api/registrations/${item.id}/check-in`, { method: 'POST' });
       setData((current) => current && { ...current, items: current.items.map((row) => row.id === saved.id ? saved : row) });
+      onCheckedIn?.();
     } catch (e) {
       setActionError(errorMessage(e));
       setAttempt((n) => n + 1);
