@@ -1,7 +1,7 @@
-# Sprint 3 contracts (v0.3)
+# Sprint 3 contracts (v0.5)
 
 Baseline: Deliverable 2 release on main `2c1eb1e` (PR #71, revision `s9084416c-00017-sgr`), which already contains F-09. IDs continue AC-01 to AC-39 and T-01 to T-39.
-Status: F-09 implemented and released; F-10 and SYS-PERF specified in this version for teammate review before their tests and code.
+Status: F-09 implemented and released; F-10 implemented and tested on `sprint3-issue3` (#74); SYS-PERF specified.
 
 | Issue | Scope | Contract | AC and tests |
 |---|---|---|---|
@@ -93,7 +93,7 @@ Errors: no session 401 `UNAUTHENTICATED`; Participant 403 `FORBIDDEN` on all thr
 
 Times are ISO 8601 UTC as in the JSON. Formula guard: a title starting with `=`, `+`, `-`, `@`, tab or CR is prefixed with `'` before quoting. No totals row. Headers: `Content-Type: text/csv; charset=utf-8`, `Content-Disposition: attachment; filename="attendance-summary.csv"`, `Cache-Control: no-store`. With no events the file is the header row only.
 
-**UI.** Organizer event page: an Attendance panel beside the roster with Registered, Checked in, Cancelled, and either "Not checked in yet" (before end) or "No-shows" (after end); it refreshes after a check-in. My events page: an Attendance summary table (title, start in Bangkok time, status, the counts) with a totals row and a "Download CSV" link to the CSV endpoint. Loading, empty ("No published events yet") and error states as in Sprint 1.
+**UI.** Organizer event page of a PUBLISHED or CANCELLED event: an Attendance panel above the roster with Registered, Checked in, Cancelled registrations, and either "Not checked in yet" (before end) or "No-shows" (after end); it refreshes after a check-in. Drafts show no panel. My events links to an Attendance summary page (`/organizer/attendance`): a table (title, start in Bangkok time, status, the counts) with a totals row and a "Download CSV" link to the CSV endpoint. Loading, empty ("No published events yet") and error states as in Sprint 1. The summary has its own page so the existing My events table and its tests stay unchanged.
 
 | AC | Test and level | Setup and input | Expected |
 |---|---|---|---|
@@ -102,6 +102,26 @@ Times are ISO 8601 UTC as in the JSON. Formula guard: a title starting with `=`,
 | AC-42 Owner only, read only | T-42 PostgreSQL API | Anonymous, Participant, Q on O's event, missing id, Q's own summary and CSV. | 401, 403 (all three endpoints), 404, 404; Q sees only E4. Registration and event row counts and values are identical before and after every request. |
 
 Done when T-40 to T-42 pass with RED before GREEN, the panel and summary work at both viewports in the e2e run, the PR is reviewed and the change is on main and deployed.
+
+### F-10 execution results
+
+Local run on Windows, PostgreSQL 16 test database (Docker), Vitest 4.1.12, Playwright (Chromium). Evidence: `docs/evidence/sprint-3/f10-*`.
+
+| Run | Commit | Result |
+|---|---|---|
+| RED server `npm test --workspace server` | RED commit (before implementation) | 7 failed, 154 passed; 2 test files failed. The 7 attendance API tests got 404 (no routes yet, so the participant check also got 404 instead of 403); `tests/unit/attendance.test.ts` could not load `attendance-rules.js`. |
+| RED client `npm test --workspace client` | RED commit | 8 failed, 62 passed. No Attendance panel, no summary link, `/organizer/attendance` showed Page not found. The two "no panel" guard tests passed, as expected. |
+| GREEN server | implementation commit | 175 passed, 0 failed, 0 skipped (17 files; 7 new API and 14 new unit tests) |
+| GREEN client | implementation commit | 70 passed |
+| GREEN e2e `npm run test:e2e` | implementation commit | 16 passed (desktop and mobile; new `f10-attendance.spec.ts` plus every Sprint 1 and 2 journey) |
+
+| AC | Test file | Observed |
+|---|---|---|
+| AC-40 | `server/tests/api/attendance.test.ts` T-40, `server/tests/unit/attendance.test.ts`, `client/tests/Attendance.test.tsx` | At end − 1 ms: registered 3, checkedIn 1, pending 2, noShow 0, cancelled 2 (the checked-in then cancelled row counts as cancelled, DEC-14). At end: noShow 2, pending 0. Cancelled event: registered 0, cancelled 2. The panel shows the same counts and reloads after a check-in. |
+| AC-41 | `attendance.test.ts` T-41, unit CSV tests, `e2e/tests/f10-attendance.spec.ts` | Summary lists O's events in start order without the draft or Q's event; totals match. CSV has BOM, header and CRLF, parses with an independent RFC 4180 reader into the same rows; `Workshop, "Intro" & more` round-trips and `=SUM(1)` reads `'=SUM(1)`. No events gives header only. |
+| AC-42 | `attendance.test.ts` T-42 | Anonymous 401 and participant 403 on all three endpoints; Q on O's event 404; missing id 404; Q's summary and CSV hold only Q's event; event and registration rows identical before and after. |
+
+No existing test was edited, skipped or removed.
 
 ## SYS-PERF NFR-07 performance
 
@@ -145,3 +165,5 @@ A failed run is recorded as is. Any fix (for example an index or a query change)
 | 0.1 | 2026-11-28 | F-09 and F-10 contracts from the Deliverable 2 draft; F-09 error codes and check order fixed before implementation. For teammate review before the F-09 tests and code. |
 | 0.2 | 2026-11-28 | F-09 execution results and the T-16 field change recorded. |
 | 0.3 | 2026-12-10 | #72: issue map; F-10 counting rules, endpoints, CSV format, UI and AC-40 to AC-42 fixtures in detail; DEC-14 for cancellation after check-in; SYS-PERF dataset, run conditions, timing method and AC-43, AC-44. For teammate review before the #74 and #75 tests and code. |
+| 0.4 | 2026-12-10 | #74, before the tests: the attendance summary moves to its own page linked from My events; the panel shows only for published and cancelled events. API, counts and CSV unchanged. |
+| 0.5 | 2026-12-10 | F-10 execution results (RED, GREEN, e2e) recorded. |

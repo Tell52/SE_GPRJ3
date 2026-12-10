@@ -75,7 +75,7 @@ Execution results (test file and name, result, tested commit) are recorded in th
 
 ## Coverage gaps
 
-None for the baseline. Every FR, BR and NFR is allocated to a feature or responsibility and a sprint. Sprint 2 is verified. Sprint 3 has F-09 verified and planned tests for F-10 and SYS-PERF.
+None for the baseline. Every FR, BR and NFR is allocated to a feature or responsibility and a sprint. Sprint 2 is verified. Sprint 3 has F-09 and F-10 verified and planned tests for SYS-PERF.
 
 ## Approved changes
 
@@ -90,3 +90,4 @@ None for the baseline. Every FR, BR and NFR is allocated to a feature or respons
 | 1.0 | 2026-11-03 | Initial traceability aligned with Issues #1 to #8 |
 | 1.1 | 2026-11-06 | Record approved F-02 clarification; AC-05 to AC-09 execution links are in tests.md and issue4-events.md. |
 | 1.2 | 2026-12-10 | #72: FR-12, BR-12 and NFR-07 mapped to AC-40 to AC-44 and T-40 to T-44. |
+| 1.3 | 2026-12-10 | #74: AC-40 to AC-42 verified (results in the Sprint 3 contract). |

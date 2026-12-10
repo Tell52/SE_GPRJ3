@@ -11,7 +11,7 @@
 | F-07 | Event editing and capacity change | Organizer edits own event and changes capacity within limits. | FR-09, BR-09 | F-02, F-03 | 2 | #52 |
 | F-08 | Event cancellation | Organizer cancels own published event. | FR-10, BR-10 | F-02, F-03 | 2 | #54 |
 | F-09 | Check in | Organizer checks in active registrations during the check in window. Implemented and tested for Deliverable 2 ([contract](sprints/sprint-3/contracts.md)). | FR-11, BR-11 | F-04 | 3 | #73 (PR #70, #71) |
-| F-10 | Attendance reporting and summaries | Per event attendance report, summary across own events, CSV export. Specified in contract v0.3 ([contract](sprints/sprint-3/contracts.md#f-10-attendance-reporting-and-csv)). | FR-12, BR-12, BR-05, NFR-01 | F-09 | 3 | #74 |
+| F-10 | Attendance reporting and summaries | Per event attendance report, summary across own events, CSV export. Implemented and tested ([contract and results](sprints/sprint-3/contracts.md#f-10-attendance-reporting-and-csv)). | FR-12, BR-12, BR-05, NFR-01 | F-09 | 3 | #74 |
 
 See the [Sprint 2 contracts and test specifications](sprints/sprint-2/contracts.md) for #50 and the BR-08 deadline rule.
 
@@ -30,3 +30,4 @@ See the [Sprint 2 contracts and test specifications](sprints/sprint-2/contracts.
 | 1.0 | 2026-11-03 | Initial inventory aligned with Issues #1 to #8 |
 | 1.1 | 2026-11-05 | Reflect user-approved local PostgreSQL Compose in SYS-FOUND; defer application packaging. |
 | 1.2 | 2026-12-10 | #72: Sprint 3 issue links for F-09, F-10 and SYS-PERF; F-10 and SYS-PERF specified. |
+| 1.3 | 2026-12-10 | #74: F-10 implemented and tested. |

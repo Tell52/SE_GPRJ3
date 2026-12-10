@@ -7,6 +7,7 @@ import { AppError, notFound, sendError } from './errors.js';
 import { authRouter } from './routes/auth.js';
 import { eventsRouter } from './routes/events.js';
 import { eventRegistrationsRouter, registrationsRouter } from './routes/registrations.js';
+import { attendanceRouter } from './routes/attendance.js';
 
 export function createApp() {
   const app = express();
@@ -32,6 +33,7 @@ export function createApp() {
   app.use('/api/events/:id/registrations', eventRegistrationsRouter);
   app.use('/api/events', eventsRouter);
   app.use('/api/registrations', registrationsRouter);
+  app.use('/api/attendance', attendanceRouter);
   app.use('/api', (_req, res) => sendError(res, notFound()));
 
   // Production: the same container serves the built React app, so UI and API share one origin

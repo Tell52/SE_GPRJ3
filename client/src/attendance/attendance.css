@@ -1,0 +1,19 @@
+.attendance-panel { margin-top: 1.5rem; min-width: 0; }
+.attendance-counts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr)); gap: .75rem; margin: 1rem 0; }
+.attendance-counts div { border: 1px solid var(--border); border-radius: .5rem; padding: .75rem; }
+.attendance-counts dt { font-weight: 600; }
+.attendance-counts dd { margin: .25rem 0 0; font-size: 1.5rem; }
+.attendance-table { width: 100%; border-collapse: collapse; margin-top: 1rem; background: var(--surface); }
+.attendance-table caption { text-align: left; margin-bottom: .5rem; }
+.attendance-table th, .attendance-table td { text-align: left; padding: .75rem; border-bottom: 1px solid var(--border); }
+.attendance-table td:first-child, .attendance-table th:first-child { overflow-wrap: anywhere; }
+.attendance-table a { display: inline-flex; align-items: center; min-height: 44px; }
+.attendance-table tfoot td { font-weight: 600; }
+@media (max-width: 639px) {
+  .attendance-table caption { display: block; width: 100%; }
+  .attendance-table, .attendance-table tbody, .attendance-table tfoot, .attendance-table tr, .attendance-table td { display: block; }
+  .attendance-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .attendance-table tr { border: 1px solid var(--border); border-radius: .5rem; margin-bottom: 1rem; padding: .5rem; }
+  .attendance-table td { border: 0; padding: .5rem; }
+  .attendance-table td[data-label]::before { content: attr(data-label); display: block; font-weight: 600; margin-bottom: .2rem; }
+}
