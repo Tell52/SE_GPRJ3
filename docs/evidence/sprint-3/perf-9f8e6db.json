@@ -1,0 +1,72 @@
+{
+  "commit": "9f8e6db138f2bba3f6056e3ff30bd0faba4c2f2a",
+  "date": "2026-12-10T16:35:55.984Z",
+  "os": "Windows_NT 10.0.26300",
+  "cpu": "Intel(R) Core(TM) i7-14700HX",
+  "ramBytes": 34049155072,
+  "node": "v22.17.1",
+  "concurrency": 10,
+  "environment": "Production build on loopback, local PostgreSQL in Docker",
+  "workingTree": "?? compose.perf.yaml\n?? server/perf/",
+  "seed": {
+    "organizer": 10,
+    "seed": 2000,
+    "bench": 50,
+    "warmup": 1,
+    "events": 1000,
+    "active": 20000
+  },
+  "postgres": "16.15 (Debian 16.15-1.pgdg13+2)",
+  "listWarmup": {
+    "count": 20,
+    "statuses": {
+      "200": 20
+    },
+    "valid": 20,
+    "minMs": 456.59729999999763,
+    "p50Ms": 556.3378999999986,
+    "p95Ms": 618.6435999999994,
+    "p99Ms": 735.281799999997,
+    "maxMs": 735.281799999997
+  },
+  "T43": {
+    "count": 500,
+    "statuses": {
+      "200": 500
+    },
+    "valid": 500,
+    "minMs": 402.22209999999905,
+    "p50Ms": 649.1408999999985,
+    "p95Ms": 822.0500000000029,
+    "p99Ms": 876.3731999999945,
+    "maxMs": 946.9842999999964,
+    "pass": false
+  },
+  "registrationWarmup": {
+    "count": 10,
+    "statuses": {
+      "201": 10
+    },
+    "valid": 10,
+    "minMs": 32.166400000001886,
+    "p50Ms": 34.89910000000236,
+    "p95Ms": 35.88139999999839,
+    "p99Ms": 35.88139999999839,
+    "maxMs": 35.88139999999839
+  },
+  "T44": {
+    "count": 500,
+    "statuses": {
+      "201": 500
+    },
+    "valid": 500,
+    "minMs": 12.588999999999942,
+    "p50Ms": 17.87109999999666,
+    "p95Ms": 23.055899999999383,
+    "p99Ms": 25.51720000000205,
+    "maxMs": 28.3321999999971,
+    "pass": true
+  },
+  "activeAfter": 20510,
+  "overCapacity": 0
+}

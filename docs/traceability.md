@@ -68,14 +68,14 @@ Sprint 2 criteria and planned test inputs are in the [versioned feature contract
 | AC-40 | F-10 | T-40 | Unit + API + UI |
 | AC-41 | F-10 | T-41 | API + export |
 | AC-42 | F-10 | T-42 | API |
-| AC-43 | SYS-PERF | T-43 | Load script |
-| AC-44 | SYS-PERF | T-44 | Load script |
+| AC-43 | SYS-PERF | T-43 | HTTP load, [script](../server/perf/run.mjs). Public list p95 822.05 ms [before](evidence/sprint-3/perf-9f8e6db.json), 203.04 ms [after](evidence/sprint-3/perf-9f8e6db-1796920668754.json). 500/500 valid. |
+| AC-44 | SYS-PERF | T-44 | HTTP load and SQL post-check. Registration p95 19.51 ms [after](evidence/sprint-3/perf-9f8e6db-1796920668754.json). 500/500 created, 20,510 ACTIVE, zero over capacity. |
 
 Execution results (test file and name, result, tested commit) are recorded in the Execution Results section of [tests.md](sprints/sprint-1/tests.md).
 
 ## Coverage gaps
 
-None for the baseline. Every FR, BR and NFR is allocated to a feature or responsibility and a sprint. Sprint 2 is verified. Sprint 3 has F-09 and F-10 verified and planned tests for SYS-PERF.
+Every baseline FR, BR and NFR is allocated to a feature or responsibility and a sprint. Sprint 2 is verified. Sprint 3 has F-09 and F-10 verified. Both SYS-PERF checks passed locally on the issue #75 working tree based on `9f8e6db`. Rerun on the assessed release SHA for final sign-off.
 
 ## Approved changes
 
