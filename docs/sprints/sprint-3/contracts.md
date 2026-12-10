@@ -1,4 +1,4 @@
-# Sprint 3 contracts (v0.3)
+# Sprint 3 contracts (v0.4)
 
 Baseline: Deliverable 2 release on main `2c1eb1e` (PR #71, revision `s9084416c-00017-sgr`), which already contains F-09. IDs continue AC-01 to AC-39 and T-01 to T-39.
 Status: F-09 implemented and released; F-10 and SYS-PERF specified in this version for teammate review before their tests and code.
@@ -93,7 +93,7 @@ Errors: no session 401 `UNAUTHENTICATED`; Participant 403 `FORBIDDEN` on all thr
 
 Times are ISO 8601 UTC as in the JSON. Formula guard: a title starting with `=`, `+`, `-`, `@`, tab or CR is prefixed with `'` before quoting. No totals row. Headers: `Content-Type: text/csv; charset=utf-8`, `Content-Disposition: attachment; filename="attendance-summary.csv"`, `Cache-Control: no-store`. With no events the file is the header row only.
 
-**UI.** Organizer event page: an Attendance panel beside the roster with Registered, Checked in, Cancelled, and either "Not checked in yet" (before end) or "No-shows" (after end); it refreshes after a check-in. My events page: an Attendance summary table (title, start in Bangkok time, status, the counts) with a totals row and a "Download CSV" link to the CSV endpoint. Loading, empty ("No published events yet") and error states as in Sprint 1.
+**UI.** Organizer event page of a PUBLISHED or CANCELLED event: an Attendance panel above the roster with Registered, Checked in, Cancelled registrations, and either "Not checked in yet" (before end) or "No-shows" (after end); it refreshes after a check-in. Drafts show no panel. My events links to an Attendance summary page (`/organizer/attendance`): a table (title, start in Bangkok time, status, the counts) with a totals row and a "Download CSV" link to the CSV endpoint. Loading, empty ("No published events yet") and error states as in Sprint 1. The summary has its own page so the existing My events table and its tests stay unchanged.
 
 | AC | Test and level | Setup and input | Expected |
 |---|---|---|---|
@@ -145,3 +145,4 @@ A failed run is recorded as is. Any fix (for example an index or a query change)
 | 0.1 | 2026-11-28 | F-09 and F-10 contracts from the Deliverable 2 draft; F-09 error codes and check order fixed before implementation. For teammate review before the F-09 tests and code. |
 | 0.2 | 2026-11-28 | F-09 execution results and the T-16 field change recorded. |
 | 0.3 | 2026-12-10 | #72: issue map; F-10 counting rules, endpoints, CSV format, UI and AC-40 to AC-42 fixtures in detail; DEC-14 for cancellation after check-in; SYS-PERF dataset, run conditions, timing method and AC-43, AC-44. For teammate review before the #74 and #75 tests and code. |
+| 0.4 | 2026-12-10 | #74, before the tests: the attendance summary moves to its own page linked from My events; the panel shows only for published and cancelled events. API, counts and CSV unchanged. |
