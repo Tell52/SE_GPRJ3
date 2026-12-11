@@ -5,6 +5,7 @@ import { useAuth } from '../auth/AuthContext';
 import { errorMessage, formatTime, type EventRecord } from './model';
 import { RegisterPanel } from '../registrations/RegisterPanel';
 import { RosterPanel } from '../roster/RosterPanel';
+import { AttendancePanel } from '../attendance/AttendancePanel';
 import './events.css';
 
 export function EventsPage({ mine = false }: { mine?: boolean }) {
@@ -22,7 +23,8 @@ export function EventsPage({ mine = false }: { mine?: boolean }) {
   }, [mine]);
   return <section className="events-page">
     <h1>{mine ? 'My events' : 'Events'}</h1>
-    {mine && <Link className="event-action" to="/organizer/events/new">Create event</Link>}
+    {mine && <div className="event-actions"><Link className="event-action" to="/organizer/events/new">Create event</Link>
+      <Link className="event-action" to="/organizer/attendance">Attendance summary</Link></div>}
     {loading ? <p>Loading...</p> : error ? <p role="alert" className="alert">{error}</p> : items.length === 0 ?
       <p>{mine ? 'You have not created any events yet' : 'No upcoming events'}</p> : mine ?
       <table className="event-table"><thead><tr><th>Title</th><th>Start (Bangkok)</th><th>Status</th><th>Registered / capacity</th></tr></thead>
@@ -51,6 +53,7 @@ export function EventDetailPage({ organizer = false }: { organizer?: boolean }) 
   const [busy, setBusy] = useState(false);
   const [confirm, setConfirm] = useState(false);
   const [confirmCancel, setConfirmCancel] = useState(false);
+  const [checkIns, setCheckIns] = useState(0);
   const [success, setSuccess] = useState('');
   useEffect(() => {
     let active = true;
@@ -117,7 +120,8 @@ export function EventDetailPage({ organizer = false }: { organizer?: boolean }) 
             <button className="secondary" disabled={busy} onClick={() => setConfirmCancel(false)}>Keep event</button></div>
         </div> : <button className="secondary" onClick={() => setConfirmCancel(true)}>Cancel event</button>)}
       {owns && event.status !== 'CANCELLED' && <Link className="event-action" to={`/organizer/events/${event.id}/edit`}>Edit event</Link>}
-      {organizer && event.organizer.id === user?.id && <RosterPanel key={event.id} eventId={event.id} />}
+      {owns && event.status !== 'DRAFT' && <AttendancePanel key={`${event.id}-${event.status}`} eventId={event.id} refreshKey={checkIns} />}
+      {organizer && event.organizer.id === user?.id && <RosterPanel key={event.id} eventId={event.id} onCheckedIn={() => setCheckIns((n) => n + 1)} />}
     </article>}
   </section>;
 }

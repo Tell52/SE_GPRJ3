@@ -1,0 +1,30 @@
+﻿
+> event-planner@0.1.0 build
+> npm run build --workspace server && npm run build --workspace client
+
+
+> @event-planner/server@0.1.0 build
+> prisma generate && tsc -p tsconfig.json
+
+Environment variables loaded from .env
+Prisma schema loaded from prisma\schema.prisma
+
+Γ£ö Generated Prisma Client (v6.19.3) to .\..\node_modules\@prisma\client in 109ms
+
+Start by importing your Prisma Client (See: https://pris.ly/d/importing-client)
+
+Tip: Need your database queries to be 1000x faster? Accelerate offers you that and more: https://pris.ly/tip-2-accelerate
+
+
+> @event-planner/client@0.1.0 build
+> tsc --noEmit && vite build
+
+vite v7.3.7 building client environment for production...
+transforming...
+Γ£ô 57 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   0.40 kB Γöé gzip:  0.27 kB
+dist/assets/index-DhAKwjwK.css    6.31 kB Γöé gzip:  1.63 kB
+dist/assets/index-7yJs_Tba.js   210.56 kB Γöé gzip: 67.40 kB
+Γ£ô built in 887ms

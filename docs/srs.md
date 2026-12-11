@@ -64,7 +64,7 @@ Explicit exclusions: self registration, password recovery and account administra
 | BR-09 | Capacity may be increased before the event ends and decreased only down to the current number of ACTIVE registrations. | 2 | Brief; Team (DEC-07) |
 | BR-10 | A cancelled event accepts no registrations; its active registrations become cancelled by organizer. | 2 | Team |
 | BR-11 | Check in is allowed only for ACTIVE registrations, from 1 hour before start until event end, at most once per registration. | 3 | Team |
-| BR-12 | After an event ends, an ACTIVE registration without check in is reported as a no show. | 3 | Team |
+| BR-12 | After an event ends (server time ≥ end), an ACTIVE registration without check in is reported as a no show; before the end it is reported as pending. Attendance counts only ACTIVE registrations (DEC-14). | 3 | Team |
 
 ## 6. Non functional requirements (NFR)
 
@@ -76,7 +76,7 @@ Explicit exclusions: self registration, password recovery and account administra
 | NFR-04 | Concurrency correctness: with capacity 1 and 10 independent participants registering at once, exactly 1 succeeds and exactly 1 ACTIVE row exists. | PostgreSQL integration test (T-13) | 1 | Brief |
 | NFR-05 | Usability: the main journey works at 1440x900 and 390x844 without horizontal overflow, with labelled fields, logical focus order and loading, empty and error states. | E2E at both viewports (T-18); manual review M-02 | 1 | Handout |
 | NFR-06 | Reproducibility and configuration: a fresh clone runs migrate, seed, build and tests from README commands; seeding is idempotent; configuration comes from environment variables with safe examples; no secrets in Git or client code; the app is ready for Docker packaging (deployed in Lab 5). | Foundation test (T-19); manual check M-01; PR review | 1 (deploy: Lab 5) | Handout |
-| NFR-07 | Performance: event list and registration requests respond within 500 ms at p95 with 1000 events and 20000 registrations seeded locally. | Load script | 3 | Team |
+| NFR-07 | Performance: event list and registration requests respond within 500 ms at p95 with 1000 events and 20000 registrations seeded locally. | Load script T-43, T-44 (dataset and method in the Sprint 3 contract) | 3 | Team |
 
 ## 7. Assumptions and decisions
 
@@ -98,6 +98,8 @@ Status: **Proposed** (drafted, awaiting review by both members), **Accepted** (b
 | DEC-10 | Status code for resources the user may not see? | 404 for another Organizer's event (publish, roster), another Participant's registration, and drafts not owned. 403 when the role itself is not allowed. | Avoids revealing that private records exist. | NFR-01, AC-07, AC-09, AC-15, AC-17 | Proposed |
 | DEC-11 | Does browsing require login? | Yes. All endpoints except login require a session. | Simplifies Sprint 1 access control. | FR-03 | Proposed |
 | DEC-12 | Time zone? | Stored in UTC; displayed in Asia/Bangkok. | Single campus. | UI | Proposed |
+| DEC-14 | How does a check in count if the registration is later cancelled? | Attendance counts only ACTIVE registrations. A registration cancelled after check in (participant before start, or event cancellation) counts as cancelled, not attended. F-05 and F-08 rules are unchanged. | Keeps one simple rule for reports and avoids changing released Sprint 2 behaviour. | BR-12, F-10, AC-40 | Proposed (#72) |
+| DEC-15 | What does the attendance summary include? | The organizer's own PUBLISHED and CANCELLED events, ordered by start; drafts are left out. CSV exports the same rows with a formula guard on titles. | Drafts cannot have registrations; the guard stops spreadsheet formula injection. | FR-12, F-10, AC-41 | Proposed (#72) |
 | DEC-13 | May a participant's event detail show their own registration? | Yes: only the caller's own `myRegistration: { id, status }` or null. No roster or other participants' data in any event response. | Lets the event page show "You are registered" (F-03 UI) without exposing others. | AC-07, T-07, F-02, F-03 | Accepted by Tell52 during #4 (2026-11-06); JeenoXD review pending |
 
 ### Decision review record
@@ -113,9 +115,14 @@ FR-07/BR-07 permit an owner to cancel an ACTIVE registration strictly before sta
 
 For #53, the stored deadline may equal the event start. The effective cutoff preserves #49 for later or absent deadlines. See the [F-06 decision and examples](sprints/sprint-2/specification.md#f-06-registration-deadline).
 
+## Sprint 3 specification (#72)
+
+FR-11/BR-11 (F-09) are implemented and released in Deliverable 2. FR-12/BR-12 (F-10) report registered, checked in, no show, pending and cancelled counts per event, a summary across the organizer's events and the same summary as CSV, all derived from registration status and `checkedInAt` at one server time. NFR-07 is measured with a deterministic perf dataset and a load script. Details, fixtures and thresholds: [Sprint 3 contracts](sprints/sprint-3/contracts.md).
+
 ## Version history
 
 | Version | Date | Change |
 |---|---|---|
 | 1.0 | 2026-11-03 | Initial SRS aligned with Issues #1 to #8; assumptions and decisions kept in section 7 |
 | 1.1 | 2026-11-06 | #4: added DEC-13 (own registration summary in event detail); confirmed BR-01/DEC-03 limits unchanged. |
+| 1.2 | 2026-12-10 | #72: BR-12 end boundary and pending state; NFR-07 verification IDs; DEC-14, DEC-15; Sprint 3 specification summary. |

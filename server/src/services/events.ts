@@ -23,8 +23,29 @@ export async function createEvent(input: EventInput, organizerId: number) {
 }
 
 export async function listEvents(organizerId?: number) {
+  if (organizerId === undefined) {
+    // Read the public list, owners and active counts in one snapshot. Project flat
+    // rows so Prisma does not assemble 1,000 nested relations for every request.
+    type PublicRow = Omit<SelectedEvent, 'organizer' | '_count'> & {
+      organizerId: number; organizerName: string; activeCount: number;
+    };
+    const rows = await prisma.$queryRaw<PublicRow[]>`
+      SELECT e.id, e.title, e.description, e.location, e."startsAt", e."endsAt",
+             e.capacity, e.status, e."publishedAt", e."registrationDeadline",
+             u.id AS "organizerId", u.name AS "organizerName",
+             COALESCE(r.total, 0)::int AS "activeCount"
+      FROM "Event" e JOIN "User" u ON u.id = e."organizerId"
+      LEFT JOIN (
+        SELECT "eventId", count(*) AS total FROM "Registration"
+        WHERE status = 'ACTIVE' GROUP BY "eventId"
+      ) r ON r."eventId" = e.id
+      WHERE e.status = 'PUBLISHED' AND e."startsAt" > ${new Date()}
+      ORDER BY e."startsAt", e.id`;
+    return { items: rows.map(({ organizerId: id, organizerName: name, activeCount, ...event }) =>
+      present({ ...event, organizer: { id, name }, _count: { registrations: activeCount } })) };
+  }
   const items = await prisma.event.findMany({
-    where: organizerId === undefined ? { status: 'PUBLISHED', startsAt: { gt: new Date() } } : { organizerId },
+    where: { organizerId },
     orderBy: [{ startsAt: 'asc' }, { id: 'asc' }], select: eventSelect,
   });
   return { items: items.map(present) };

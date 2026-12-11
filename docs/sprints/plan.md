@@ -25,9 +25,24 @@ Sprint 1 follows the theme's Sprint 1 example: an Organizer logs in and publishe
 
 Workflow: integration branch `sprint1` is created from `main`. Each issue branch is created from the latest `sprint1` (never from another feature branch), and its PR into `sprint1` is reviewed by the teammate. Board columns: Backlog, Specified, Started, PR Review, Fixing, Done. Defect fixes use `fix/...` branches from `sprint1`. The reviewed `sprint1` into `main` release PR is Issue #8.
 
+## Sprint 3 Issues
+
+| Issue | Title | Covers | Branch |
+|---|---|---|---|
+| #72 | Define Sprint 3 contracts and verification targets | F-09, F-10, SYS-PERF contracts | `sprint3-issue1` |
+| #73 | [F-09] Check in an active participant at an owned event | AC-37 to AC-39 | `sprint3-checkin` (PR #70, released in #71) |
+| #74 | [F-10] Report attendance, summarize owned events and export CSV | AC-40 to AC-42 | `sprint3-issue3` |
+| #75 | [SYS-PERF] Measure event list and registration latency | AC-43, AC-44 | `sprint3-issue4` |
+| #76 | Verify integrated workflows and independent acceptance | final regression, UAT, verification matrix | `sprint3-issue5` |
+| #77 | Release to main, verify GCP and complete the final handoff | release, final PDF, demo | `sprint3-issue6`; `sprint3` into `main` |
+
+Order: #72 first; #74 and #75 in parallel; #76 on the integrated `sprint3`; #77 last. Same workflow as Sprint 1 with `sprint3` as the integration branch.
+
 ## Version history
 
 | Version | Date | Change |
 |---|---|---|
 | 1.0 | 2026-11-03 | Initial plan aligned with Issues #1 to #8 |
 | 1.1 | 2026-11-05 | Distinguish approved Sprint 1 local database Compose from later application packaging/deployment. |
+| 1.2 | 2026-12-10 | #72: Sprint 3 issues, branches and order. |
+| 1.3 | 2026-12-11 | #76: final verification record ([verification.md](sprint-3/verification.md)) and UAT round 2 ([uat-round2.md](sprint-3/uat-round2.md)). |
