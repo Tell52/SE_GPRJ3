@@ -1,0 +1,42 @@
+﻿
+> event-planner@0.1.0 test:e2e
+> npm run build --workspace server && npm test --workspace e2e
+
+
+> @event-planner/server@0.1.0 build
+> prisma generate && tsc -p tsconfig.json
+
+Environment variables loaded from .env
+Prisma schema loaded from prisma\schema.prisma
+
+Γ£ö Generated Prisma Client (v6.19.3) to .\..\node_modules\@prisma\client in 85ms
+
+Start by importing your Prisma Client (See: https://pris.ly/d/importing-client)
+
+Tip: Interested in query caching in just a few lines of code? Try Accelerate today! https://pris.ly/tip-3-accelerate
+
+
+> @event-planner/e2e@0.1.0 test
+> playwright test
+
+
+Running 16 tests using 1 worker
+
+  Γ£ô   1 [desktop] ΓÇ║ tests\event-deadline.spec.ts:9:1 ΓÇ║ T-27: a closed custom deadline keeps the upcoming event visible and removes Register (2.1s)
+  Γ£ô   2 [desktop] ΓÇ║ tests\event-deadline.spec.ts:32:1 ΓÇ║ T-24: organizer can set, update and clear a deadline across reloads (1.6s)
+  Γ£ô   3 [desktop] ΓÇ║ tests\f10-attendance.spec.ts:11:1 ΓÇ║ F-10: organizer opens the attendance summary, exports CSV and sees the event panel (1.2s)
+  Γ£ô   4 [desktop] ΓÇ║ tests\participant-cancellation.spec.ts:9:1 ΓÇ║ T-20: cancel a saved receipt, reload it and see the freed place (1.2s)
+  Γ£ô   5 [desktop] ΓÇ║ tests\sprint1-journey.spec.ts:18:1 ΓÇ║ T-18 / AC-18: publish, register, rejections, roster and restart persistence (16.7s)
+  Γ£ô   6 [desktop] ΓÇ║ tests\sprint2-release.spec.ts:10:1 ΓÇ║ demo A: retrieve a cancelled receipt and reject repeat cancellation (1.3s)
+  Γ£ô   7 [desktop] ΓÇ║ tests\sprint2-release.spec.ts:37:1 ΓÇ║ demo B: retrieve a saved edit and reject a different organizer at the API (2.3s)
+  Γ£ô   8 [desktop] ΓÇ║ tests\uat-findings.spec.ts:14:1 ΓÇ║ UAT-F-01 (#45) and UAT-F-02 (#46): reload message and long title layout (1.3s)
+  Γ£ô   9 [mobile] ΓÇ║ tests\event-deadline.spec.ts:9:1 ΓÇ║ T-27: a closed custom deadline keeps the upcoming event visible and removes Register (2.1s)
+  Γ£ô  10 [mobile] ΓÇ║ tests\event-deadline.spec.ts:32:1 ΓÇ║ T-24: organizer can set, update and clear a deadline across reloads (1.7s)
+  Γ£ô  11 [mobile] ΓÇ║ tests\f10-attendance.spec.ts:11:1 ΓÇ║ F-10: organizer opens the attendance summary, exports CSV and sees the event panel (3.5s)
+  Γ£ô  12 [mobile] ΓÇ║ tests\participant-cancellation.spec.ts:9:1 ΓÇ║ T-20: cancel a saved receipt, reload it and see the freed place (1.2s)
+  Γ£ô  13 [mobile] ΓÇ║ tests\sprint1-journey.spec.ts:18:1 ΓÇ║ T-18 / AC-18: publish, register, rejections, roster and restart persistence (14.9s)
+  Γ£ô  14 [mobile] ΓÇ║ tests\sprint2-release.spec.ts:10:1 ΓÇ║ demo A: retrieve a cancelled receipt and reject repeat cancellation (1.2s)
+  Γ£ô  15 [mobile] ΓÇ║ tests\sprint2-release.spec.ts:37:1 ΓÇ║ demo B: retrieve a saved edit and reject a different organizer at the API (2.1s)
+  Γ£ô  16 [mobile] ΓÇ║ tests\uat-findings.spec.ts:14:1 ΓÇ║ UAT-F-01 (#45) and UAT-F-02 (#46): reload message and long title layout (1.3s)
+
+  16 passed (1.6m)
