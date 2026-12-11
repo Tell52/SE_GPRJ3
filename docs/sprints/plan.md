@@ -45,3 +45,4 @@ Order: #72 first; #74 and #75 in parallel; #76 on the integrated `sprint3`; #77 
 | 1.0 | 2026-11-03 | Initial plan aligned with Issues #1 to #8 |
 | 1.1 | 2026-11-05 | Distinguish approved Sprint 1 local database Compose from later application packaging/deployment. |
 | 1.2 | 2026-12-10 | #72: Sprint 3 issues, branches and order. |
+| 1.3 | 2026-12-11 | #76: final verification record ([verification.md](sprint-3/verification.md)) and UAT round 2 ([uat-round2.md](sprint-3/uat-round2.md)). |
