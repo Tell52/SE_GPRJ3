@@ -47,29 +47,38 @@ Not repeated: UAT-S1-02, S1-06, S1-07, S1-08 and S1-09 (validation and login). T
 
 ## Results sheet (filled in by the tester)
 
+Transferred from the tester's signed results: [UP2U_UAT_Round2_Results_EN-020.pdf](../../evidence/sprint-3/uat-round2/UP2U_UAT_Round2_Results_EN-020.pdf) (12 Dec 2026, 12:33 to 14:22, 19 pages with screenshots). The tester's report states that steps from 13:35 were executed by an AI agent under the supervision of Thanyagorn (EN-020).
+
 | Case | Tester | Date and time | Revision | Inputs used | Actual result | Result | Evidence |
 |---|---|---|---|---|---|---|---|
-| R-01 | | | | | | | |
-| R-03 | | | | | | | |
-| R-04 | | | | | | | |
-| R-05 | | | | | | | |
-| R-10 | | | | | | | |
-| R-12 | | | | | | | |
-| R-13 | | | | | | | |
-| N-01 | | | | | | | |
-| N-02 | | | | | | | |
-| N-03 | | | | | | | |
-| N-04 | | | | | | | |
-| N-05 | | | | | | | |
-| N-06 | | | | | | | |
-| N-07 | | | | | | | |
+| R-01 | EN-020 (Thanyagorn, Thanaporn) | 12 Dec 12:33 to 13:45 | 00019-4bd (R-05 after restart: 00020-jxc) | R-01 Workshop cap 2; P-1 | Published after reload with no stale message (#45 fixed); receipt 14 Active; roster 1 of 2; attendance 1/0/1/0 | PASS | EV-R2-R-01-a to d |
+| R-03 | EN-020 (Thanyagorn, Thanaporn) | 12 Dec | 00019-4bd (R-05 after restart: 00020-jxc) | R-03 Last Place cap 1; P-1, P-2 | P-2 receipt 19; P-1 old page "Sorry, this event just filled up.", no receipt; second tab "You are already registered for this event."; roster 1 of 1 | PASS | EV-R2-R-03-a to c |
+| R-04 | EN-020 (Thanyagorn, Thanaporn) | 12 Dec 13:45 to 14:02 | 00019-4bd (R-05 after restart: 00020-jxc) | URLs as P-1, ORG-2, signed out | Signed out goes to login; P-1 Access denied on organizer pages; P-2 receipt "Registration not found"; ORG-2 "Event not found" for ORG-1 events 22, 23 and Access denied on /registrations | PASS | log |
+| R-05 | EN-020 (Thanyagorn, Thanaporn) | 12 Dec 14:21 | 00019-4bd (R-05 after restart: 00020-jxc) | P-2 My registrations (8 Active), ORG-1 attendance CSV | Service restarted by UP2U (redeploy of cb11fa0 to revision 00020-jxc, 14:20); same 8 rows and receipts after reload; logout then /registrations redirects to login | PASS | EV-R2-R05-before, after, logout |
+| R-10 | EN-020 (Thanyagorn, Thanaporn) | 12 Dec 12:55 | 00019-4bd (R-05 after restart: 00020-jxc) | R-10 Closing (closes 12:55), P-3 on an older tab | "Registration for this event is closed.", nothing stored, 5 places left | PASS | EV-R2-R-10 |
+| R-12 | EN-020 (Thanyagorn, Thanaporn) | 12 Dec | 00019-4bd (R-05 after restart: 00020-jxc) | two publish tabs; P-2 double click | "Only a draft event that has not started can be published.", published once; one registration #20, roster 1 of 3 | PASS | EV-R2-R-12-b |
+| R-13 | EN-020 (Thanyagorn, Thanaporn) | 12 Dec | 00019-4bd (R-05 after restart: 00020-jxc) | 390x844 and 1440x900, organizer and participant pages | Long titles wrap, tables become cards, no horizontal scroll | PASS | EV-R2-R-13-a to i |
+| N-01 | EN-020 (Thanyagorn, Thanaporn) | 12 Dec 13:41 to 13:47 | 00019-4bd (R-05 after restart: 00020-jxc) | N-01 Cancel, P-1 | Receipt 15 cancelled ("Cancelled by participant"), place freed, new receipt 16 Active | PASS | log |
+| N-02 | EN-020 (Thanyagorn, Thanaporn) | 12 Dec 12:52 | 00019-4bd (R-05 after restart: 00020-jxc) | deadline 12:52, P-2, P-3 | After deadline P-3 sees registration closed, P-2 still Active; after clearing, P-3 registers (13) | PASS | EV-R2-N-02-* |
+| N-03 | EN-020 (Thanyagorn, Thanaporn) | 12 Dec | 00019-4bd (R-05 after restart: 00020-jxc) | event with 2 Active registrations | Rename and Room 303 saved; capacity 1 rejected ("Capacity cannot be lower than the 2 active registrations."); capacity 2 saved; empty title rejected; kept after reload | PASS | EV-R2-N-03-setup, log |
+| N-04 | EN-020 (Thanyagorn, Thanaporn) | 12 Dec | 00019-4bd (R-05 after restart: 00020-jxc) | event 30 with registration 18 (P-1) | Organizer view Cancelled, removed from public list, registration 18 "Cancelled by organizer"; but P-1 and P-2 opening /events/30 get "Event not found" instead of a page showing Cancelled | FAIL (minor), F-R2-01 | EV-R2-N-04-b to d |
+| N-05 | EN-020 (Thanyagorn, Thanaporn) | 12 Dec 12:51 | 00019-4bd (R-05 after restart: 00020-jxc) | check-in of P-1 | Before the window rejected; checked in at 12:51, attendance 2/1/1/0 after reload; second tab "This participant is already checked in." | PASS | EV-R2-N-05-* |
+| N-06 | EN-020 (Thanyagorn, Thanaporn) | 12 Dec | 00019-4bd (R-05 after restart: 00020-jxc) | attendance panel, summary, CSV | Before end 2/1/1/0, after end No-shows 1; summary only published and cancelled events, Total 24; CSV 24 rows, N-05 row 2/1/1/0/0, N-04 row CANCELLED | PASS | EV-R2-N06-csv |
+| N-07 | EN-020 (Thanyagorn, Thanaporn) | 12 Dec 14:02 | 00019-4bd (R-05 after restart: 00020-jxc) | ORG-2, P-1 | ORG-2 sees only own events and cannot open ORG-1 events or attendance; P-1 denied on organizer pages | PASS | log |
 
 Findings (one GitHub issue each, label `uat`): ID, severity, case, steps, expected, actual, evidence, retest result.
 
-Decision by the tester: Accepted / Accepted with limitations / Not accepted, with date and name.
+| ID | Case | Severity | Finding | Product team response |
+|---|---|---|---|---|
+| F-R2-01 | N-04 | Minor | After an organizer cancels an event, the participant's receipt says "Cancelled by organizer", but the participant's View event link (/events/30) shows "Event not found" instead of a page marked Cancelled. | Accepted by the tester as a known limitation. The behaviour matches the approved F-08 contract (AC-34: participants see the saved cancellation on the receipt and history; the event leaves discovery; participant event detail only exists for published events). The handoff wording "Event shows Cancelled for both roles" overstated this. Recorded as LIM-04; no fix before release. |
+
+Observations (do not change any result): O-1 attendance panel in a second tab keeps old counts after a rejected duplicate check-in until reload; O-2 a tab keeps the Draft badge after a rejected second publish until reload; O-3 roster keeps the cancelled row as Active until reload right after event cancellation; O-4 Check in button still shown after the event end (the click is correctly rejected); O-5 an event can be published after its registration window has closed; O-6 the CSV has no totals row and uses UTC times (both as specified in the F-10 contract); O-7 Back after logout shows a blank page, /registrations redirects to login. O-1 to O-3 are LIM-01 (stale page state); O-4 and O-5 are recorded as LIM-05 and LIM-06.
+
+Decision by the tester: **Accepted with limitations** (13 of 14 PASS; F-R2-01 accepted as a known limitation). Thanyagorn 67070503490, EN-020 T&T, 12 Dec 2026, 14:25.
 
 ## Version history
 
 | Version | Date | Change |
 |---|---|---|
 | 0.1 | 2026-12-11 | #76: round 2 handoff, 7 retests and 7 new cases, blank results sheet. |
+| 0.2 | 2026-12-12 | #76: EN-020 results (13 PASS, 1 minor FAIL F-R2-01), observations, decision Accepted with limitations. |
