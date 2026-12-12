@@ -1,0 +1,88 @@
+{
+  "sha": "cb11fa02873e30e0ad57d0b76ee866ac6b3e3b39",
+  "run": "https://github.com/Tell52/SE_GPRJ3/actions/runs/48963515431",
+  "job": "https://github.com/Tell52/SE_GPRJ3/actions/runs/48963515431/job/150597968670",
+  "conclusion": "success",
+  "steps": [
+    {
+      "name": "Set up job",
+      "conclusion": "success",
+      "completed_at": "2026-12-12T10:30:37Z"
+    },
+    {
+      "name": "Initialize containers",
+      "conclusion": "success",
+      "completed_at": "2026-12-12T10:30:47Z"
+    },
+    {
+      "name": "Checkout repository",
+      "conclusion": "success",
+      "completed_at": "2026-12-12T10:30:48Z"
+    },
+    {
+      "name": "Setup Node.js 24",
+      "conclusion": "success",
+      "completed_at": "2026-12-12T10:30:49Z"
+    },
+    {
+      "name": "Setup Python 3.14",
+      "conclusion": "success",
+      "completed_at": "2026-12-12T10:30:49Z"
+    },
+    {
+      "name": "Check deployment scripts without accessing GCP",
+      "conclusion": "success",
+      "completed_at": "2026-12-12T10:30:50Z"
+    },
+    {
+      "name": "Install dependencies",
+      "conclusion": "success",
+      "completed_at": "2026-12-12T10:31:01Z"
+    },
+    {
+      "name": "Configure the throw-away test database",
+      "conclusion": "success",
+      "completed_at": "2026-12-12T10:31:01Z"
+    },
+    {
+      "name": "Server and client tests",
+      "conclusion": "success",
+      "completed_at": "2026-12-12T10:31:39Z"
+    },
+    {
+      "name": "End-to-end journey",
+      "conclusion": "success",
+      "completed_at": "2026-12-12T10:32:26Z"
+    },
+    {
+      "name": "Build server and client for production",
+      "conclusion": "success",
+      "completed_at": "2026-12-12T10:32:33Z"
+    },
+    {
+      "name": "Verify the production Docker image builds",
+      "conclusion": null,
+      "completed_at": null
+    },
+    {
+      "name": "Post Setup Python 3.14",
+      "conclusion": null,
+      "completed_at": null
+    },
+    {
+      "name": "Post Setup Node.js 24",
+      "conclusion": null,
+      "completed_at": null
+    },
+    {
+      "name": "Post Checkout repository",
+      "conclusion": null,
+      "completed_at": null
+    },
+    {
+      "name": "Stop containers",
+      "conclusion": null,
+      "completed_at": null
+    }
+  ]
+}

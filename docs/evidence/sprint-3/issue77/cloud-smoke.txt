@@ -1,0 +1,5 @@
+PASS /api/health
+PASS /api/ready
+PASS /
+PASS /api/auth/me
+SKIP login: optional smoke credentials not configured

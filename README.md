@@ -2,7 +2,7 @@
 
 Event Registration and Attendance System for CPE 334 (Theme 3). Organizers publish events with limited places; Participants register; Organizers view the roster.
 
-Status: Foundation (#2), authentication (#3), events (#4), registration (#5) and the organizer roster (#6, PR #15) are merged into `sprint1`. The end to end journey (#7) is on `feature/issue7-verification` for review. The reviewed release to `main` (#8) is next.
+Sprint 3 includes event publication, registration and cancellation, deadlines, safe capacity changes, organizer check-in, attendance reporting and CSV export. See the [release handoff](docs/sprints/sprint-3/release-handoff.md) for the deployed version, verification results and known limitations.
 
 ## Stack
 
@@ -14,7 +14,7 @@ This is an npm workspaces monorepo with one root `package-lock.json`. Run `npm c
 
 Node.js 20.19+ (20.x), 22.12+ (22.x), or 24+; npm; Docker Desktop with Linux containers and Compose v2. Tested versions and actual results are in [foundation evidence](docs/evidence/sprint-1/issue2-foundation.md).
 
-Docker is used only for local PostgreSQL development/test databases, as approved on 2026-11-05. App containerization, CI/CD and deployment remain outside #2. Default ports: dev database 5433, test database 5434, API 3000, client 5173. Database ports bind to loopback only.
+Local Compose provides PostgreSQL 16 for development and tests. The production image serves the React build and API on one origin; the release pipeline deploys it to Cloud Run with Cloud SQL. Default ports are 5433 (development DB), 5434 (test DB), 3000 (API) and 5173 (Vite).
 
 ## Setup
 
@@ -57,7 +57,7 @@ npm run dev:server            # terminal 1: API on http://127.0.0.1:3000
 npm run dev:client            # terminal 2: UI on http://127.0.0.1:5173 (proxies /api)
 ```
 
-For the compiled API: `npm run build` then `npm start`. To inspect the client production build: `npm run preview --workspace client`. These are separate processes; serving the client from the API is part of later delivery work. Stop a foreground process with Ctrl+C. API startup only connects and listens: it never migrates, seeds or resets data.
+For the compiled API, run `npm run build` then `npm start`. For the full local container release, configure the root `.env` with a local `POSTGRES_PASSWORD` and a synthetic-account `SEED_PASSWORD`, then run `docker compose --profile app up --build`. The migrate service applies migrations and seed, and the app serves UI and API at http://localhost:3000. Stop other listeners on port 3000 first. See the [deployment guide](docs/labs/lab-05/deployment.md) for Cloud Run.
 
 ## Test
 
@@ -70,7 +70,7 @@ npm run test:e2e                 # builds the API, then the T-18 journey in Chro
 
 Server tests explicitly read `server/.env.test`; they reset **only the dedicated test database** before the integration suite. T-19 runs migrations and seed through the CLI, changes a password and an event, repeats seed, checks raw-SQL constraint failures, and starts/stops the compiled API twice while comparing all four tables. No disabled tests are used. Run test suites serially against a given test database.
 
-`npm test` covers AC-01 to AC-17 and the automated part of AC-19. `npm run test:e2e` covers AC-18 (T-18): it resets and seeds **only the guarded test database**, starts the client on 5173, starts the real built API on 3000 itself, runs the whole Sprint 1 journey at 1440x900 and 390x844, restarts the API mid-test to prove data survives, and saves screenshots to `docs/evidence/sprint-1/issue7/`. Before running it, start the test database (`docker compose --profile test up -d --wait`) and stop `npm run dev:server`, because the test needs port 3000. It uses installed Google Chrome; without Chrome, run `npx playwright install chromium` once and set `PW_CHANNEL=chromium`. Manual checks M-01 (fresh clone) and M-02 (keyboard only) are in `docs/sprints/sprint-1/tests.md`. A separate F-02 smoke runner is available after `npm run build` and `npm test`: `node --import tsx e2e/scripts/issue4-smoke.mjs`. It requires Chrome installed and free ports 3000/5173, starts/stops its own API/Vite servers, and resets only the guarded dedicated test database. Run it serially with other database tests. It saves desktop/mobile screenshots under `docs/evidence/sprint-1/` and does not claim full T-18 or human M-02 coverage.
+`npm test` runs the server and client regression suites across all three sprints. `npm run test:e2e` runs desktop and mobile journeys, including persistence across API restart, cutoff handling, saved edits, cancellation, attendance and CSV, and Lab 6 regressions. Start the guarded test database and free ports 3000 and 5173 before running. Playwright uses installed Chrome by default. Set `JOURNEY_EVIDENCE_DIR` to a new absolute directory to capture fresh T-18 screenshots separately from the archived Sprint 1 evidence.
 
 For F-04, run `node --import tsx e2e/scripts/issue6-smoke.mjs` after build and tests, serially with other database tests. It uses the same Chrome, ports and guarded test database requirements as the F-02 runner, saves desktop/mobile screenshots and direct API responses, and does not claim T-18 or human M-02 coverage. See [roster evidence](docs/evidence/sprint-1/issue6-roster.md).
 
